@@ -80,3 +80,4 @@ Sin esta medición, cualquier "optimización" es una apuesta.
 - Logo sin variante para fondo oscuro: hoy va sobre `--logo-plate`. Cuando llegue el archivo, es un token.
 - Contraste pendiente de medir en: rojo sobre navy, `partner-pill` al 55 % y `flash--success/error`.
 - QA de las 8 páginas × 2 temas sin firmar.
+- `500.html` no extiende `base.html`: no recibe `data-theme` ni el chrome del sitio. No bloquea el tema, pero es una inconsistencia visible en errores.
