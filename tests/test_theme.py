@@ -125,7 +125,29 @@ class TestTheme:
         the home page.
         """
         url = reverse("set_theme", args=["dark"])
-        response = client.post(url, {"next": "/es/contacto//"})
+        response = client.post(url, {"next": "/es/contacto/"})
 
         assert response.status_code == 302
-        assert response["Location"] == "/es/contacto//"
+        assert response["Location"] == "/es/contacto/"
+
+    def test_ajax_post_returns_json_and_sets_cookie(self, client: Client) -> None:
+        """Verify the fetch branch answers with JSON and still stores the theme.
+
+        The cookie must be set on the JSON response too; otherwise the theme
+        changes on screen and is lost on the next page load.
+        """
+        url = reverse("set_theme", args=["dark"])
+        response = client.post(
+            url,
+            {"next": "/es/contacto/"},
+            headers={"x-requested-with": "fetch"},
+        )
+
+        assert response.status_code == 200
+        payload = response.json()
+        assert payload["theme"] == "dark"
+        assert payload["next_theme"] == "system"
+        assert payload["label"] == "Cambiar a tema sistema"
+        assert payload["status"] == "Tema oscuro"
+        assert payload["next_url"] == reverse("set_theme", args=["system"])
+        assert response.cookies["theme"].value == "dark"

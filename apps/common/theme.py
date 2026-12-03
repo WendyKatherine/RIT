@@ -19,3 +19,20 @@ def theme_next_state(cookie_theme: str) -> str:
     next_value = (i + 1) % len(theme_values)
 
     return theme_values[next_value]
+
+
+def theme_action_label(next_theme: str) -> str:
+    """Return the Spanish label for the action that leads to next_theme."""
+    return "Cambiar a tema " + dic_theme_values[next_theme]
+
+
+THEME_STATUS_LABELS = {
+    "light": "Tema claro",
+    "dark": "Tema oscuro",
+    "system": "Tema del sistema",
+}
+
+
+def theme_status_label(theme: str) -> str:
+    """Return the Spanish status announced when a theme becomes active."""
+    return THEME_STATUS_LABELS[theme]

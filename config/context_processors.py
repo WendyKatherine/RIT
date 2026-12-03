@@ -9,7 +9,12 @@ from typing import Any
 
 from django.http import HttpRequest
 
-from apps.common.theme import dic_theme_values, get_cookie_theme, theme_next_state
+from apps.common.theme import (
+    get_cookie_theme,
+    theme_action_label,
+    theme_next_state,
+    theme_status_label,
+)
 
 NAV: list[dict[str, Any]] = [
     {"label": "Inicio", "href": "/", "route": "home"},
@@ -121,12 +126,13 @@ def event_popup(request: object) -> dict:
 def theme(request: HttpRequest) -> dict[str, str]:
     data_theme = get_cookie_theme(request)
     next_theme = theme_next_state(data_theme)
-    theme_toggle_label = "Cambiar a tema " + dic_theme_values[next_theme]
+    theme_toggle_label = theme_action_label(next_theme)
 
     dict_theme = {
         "theme": data_theme,
         "next_theme": next_theme,
         "theme_toggle_label": theme_toggle_label,
+        "theme_status": theme_status_label(data_theme),
     }
 
     return dict_theme
