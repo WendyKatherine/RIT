@@ -8,7 +8,7 @@ attributes and the open-redirect guard on next.
 from django.test import Client, RequestFactory
 from django.urls import reverse
 
-from apps.common.theme import dic_theme_values, get_cookie_theme, theme_next_state, theme_values
+from apps.common.theme import THEME_STATUS_LABELS, dic_theme_values, get_cookie_theme, theme_next_state, theme_values
 
 
 class TestTheme:
@@ -56,12 +56,13 @@ class TestTheme:
         assert theme_next_state("system") == "light"
 
     def test_every_theme_has_a_label(self) -> None:
-        """Verify that the theme tuple and the label map share the same keys.
+        """Verify that every theme has an action label and a status label.
 
-        A theme missing from the map makes the context processor raise
-        KeyError on every request: a site-wide 500, not just a mute button.
+        Both maps are indexed from the context processor, which runs on every
+        request: a missing key is a site-wide 500, not just a mute button.
         """
         assert set(theme_values) == set(dic_theme_values)
+        assert set(theme_values) == set(THEME_STATUS_LABELS)
 
     def test_get_returns_405_with_allow_header(self, client: Client) -> None:
         """Verify that GET is rejected with 405 and an Allow header.
