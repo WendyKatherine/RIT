@@ -8,7 +8,13 @@ attributes and the open-redirect guard on next.
 from django.test import Client, RequestFactory
 from django.urls import reverse
 
-from apps.common.theme import THEME_STATUS_LABELS, dic_theme_values, get_cookie_theme, theme_next_state, theme_values
+from apps.common.theme import (
+    THEME_STATUS_LABELS,
+    dic_theme_values,
+    get_cookie_theme,
+    theme_next_state,
+    theme_values,
+)
 
 
 class TestTheme:
