@@ -54,6 +54,35 @@
 | borde de input | 15 % → 45 % | 3.58 |
 | borde ghost | `--blue` → `--blue-light` (#1e86c9) | 3.65 |
 
+
+## Aplicado (2026-12-03)
+
+La auditoría de axe sobre Home se hizo en **tema oscuro** (el fondo medido era #001b3a). Eso explica que `.case-tag` y `.case-link` fallen ahí y no en claro: en claro la tarjeta es blanca.
+
+16 incidencias → **5 causas raíz**:
+
+| Causa | Elementos | Antes | Ahora |
+|---|---|---|---|
+| `#nav-toggle` focusable con `aria-hidden` | 1 | — | sin `aria-hidden`; oculto en desktop; foco visible sobre el burger |
+| `.badge--red` | 2 | 4.27 | 6.40 (`--red-dark`) |
+| `.case-tag` | 4 | 2.95 | 5.71 (`--accent` oscuro) |
+| `.case-link` | 4 | 2.52 | 5.50 (`--link` oscuro) |
+| `.footer-bottom` + links | 5 | 3.96 | 5.33 (55 %) |
+
+Además, casos que Home no muestra pero Contacto sí:
+
+- placeholder: 2.91 → 4.61 (60 %)
+- contact key: 4.08 → 5.15 (60 %)
+- borde de input: 1.54 → 3.58 (45 %)
+- borde ghost: 2.53 → 3.65 (`--blue-light`)
+
+**Regresión corregida:** la migración a tokens había roto 15 declaraciones `border` (`border1px solid` sin dos puntos y sin punto y coma) en `components`, `pages` y `home`. Las tarjetas y los controles quedaban sin borde; el navegador ignora la declaración inválida. Restauradas.
+
+## Pendiente
+
+- Re-correr axe en **ambos** temas y en las 8 páginas.
+- `.footer-social a` conserva el borde al 15 %: el icono identifica el control, el borde es decorativo. Si se quiere medir, el icono ya pasa.
+
 ## Pasada renderizada (pendiente)
 
 Esto es lo que el cálculo no puede ver: gradientes, imágenes detrás de texto, opacidad y `system`.
