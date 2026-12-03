@@ -87,6 +87,10 @@
   --border: #e2e8f0;
   --focus: #0069b4;
 
+  /* Acento y enlace sobre superficie: cambian con el tema */
+  --accent: var(--red);
+  --link: var(--blue);
+
   /* Sobre superficies de marca u oscuras (no cambia con el tema) */
   --on-dark: #ffffff;
   --on-dark-muted: rgba(232, 241, 248, 0.8);
@@ -109,6 +113,10 @@
 
   --border: rgba(255, 255, 255, 0.14);
   --focus: #1e86c9;
+
+  /* Tintes de marca legibles sobre navy (5.71 y 5.50 sobre #002a53) */
+  --accent: #ff7a7a;
+  --link: #4fa8e0;
 
   --on-dark: #ffffff;
   --on-dark-muted: rgba(232, 241, 248, 0.8);
@@ -138,11 +146,14 @@
     --border: rgba(255, 255, 255, 0.14);
     --focus: #1e86c9;
 
+    --accent: #ff7a7a;
+    --link: #4fa8e0;
+
     --on-dark: #ffffff;
     --on-dark-muted: rgba(232, 241, 248, 0.8);
 
     --logo-plate: #ffffff;
-  --shadow-rgb: 0, 0, 0;
+    --shadow-rgb: 0, 0, 0;
 
     --sh-card: 0 4px 16px rgba(0, 0, 0, 0.3);
     --sh-card-h: 0 16px 40px rgba(0, 0, 0, 0.45);

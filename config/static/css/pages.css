@@ -192,7 +192,7 @@
 }
 .mv-card {
   background: var(--surface);
-  border1px solid var(--border)
+  border: 1px solid var(--border);
   border-radius: var(--r-16);
   box-shadow: var(--sh-card);
   padding: 30px;
@@ -346,7 +346,7 @@
   gap: 44px;
   align-items: center;
   padding: 44px 0;
-  border1px solid var(--border)
+  border: 1px solid var(--border);
 }
 .case-row:first-of-type { border-top: 1px solid var(--line); }
 .case-media {
@@ -416,7 +416,7 @@
   cursor: pointer;
   padding: 9px 18px;
   border-radius: var(--r-pill);
-  border1px solid var(--border)
+  border: 1px solid var(--border);
   background: var(--surface);
   font-size: 13px;
   font-weight: 600;
@@ -446,7 +446,7 @@
   display: flex;
   flex-direction: column;
   background: var(--surface);
-  border1px solid var(--border)
+  border: 1px solid var(--border);
   border-radius: var(--r-20);
   box-shadow: var(--sh-card);
   padding: 28px;
@@ -507,7 +507,7 @@
   width: 520px;
   max-width: 84vw;
   background: var(--surface);
-  border1px solid var(--border)
+  border: 1px solid var(--border);
   border-radius: var(--r-20);
   box-shadow: var(--sh-card);
   padding: 30px;
@@ -675,7 +675,7 @@
 }
 .value-item {
   background: var(--surface);
-  border1px solid var(--border)
+  border: 1px solid var(--border);
   border-radius: var(--r-16);
   box-shadow: var(--sh-card);
   padding: 30px;
@@ -808,7 +808,7 @@
 .badges-grid { list-style: none; margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; }
 .badge-pill {
   padding: 12px 18px;
-  border1px solid var(--border)
+  border: 1px solid var(--border);
   border-radius: var(--r-pill);
   background: var(--surface);
   font-size: 14px;
@@ -820,7 +820,7 @@
 .allies { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
 .ally {
   padding: 22px 34px;
-  border1px solid var(--border)
+  border: 1px solid var(--border);
   border-radius: var(--r-16);
   background: var(--surface);
   font-size: 18px;
@@ -962,7 +962,7 @@
   max-width: 78ch;
   margin-top: 44px;
   padding-top: 22px;
-  border1px solid var(--border)
+  border: 1px solid var(--border);
   font-size: 14px;
   color: var(--fg-muted);
 }
