@@ -3,7 +3,10 @@
    ============================================================ */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+/* Sin scroll-behavior global: la restauración de scroll tras una navegación
+   también se animaba y se percibía como un tirón al cambiar de tema.
+   Si se quiere suavidad en anclas, se aplica solo al destino. */
+html { scroll-behavior: auto; }
 
 body {
   background: var(--bg-alt);
