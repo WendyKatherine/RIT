@@ -72,6 +72,11 @@
     animation-timeline: scroll();
     animation-range: 0 160px;
   }
+  .brand img {
+    animation: logo-tone linear forwards;
+    animation-timeline: scroll();
+    animation-range: 0 160px;
+  }
   .nav-burger,
   .theme-toggle {
     animation: header-burger linear forwards;
@@ -83,27 +88,32 @@
   to {
     padding-top: 7px;
     padding-bottom: 7px;
-    background-color: var(--bg-alt);
+    background-color: #ffffff;
     backdrop-filter: blur(0px);
     -webkit-backdrop-filter: blur(0px);
-    border-color: var(--border);
+    border-color: #e2e8f0;
     box-shadow: 0 12px 30px rgba(var(--shadow-rgb), 0.14);
   }
 }
+@keyframes logo-tone {
+  to { filter: none; }
+}
 @keyframes header-ink {
-  to { color: var(--fg); }
+  to { color: #001b3a; }
 }
 @keyframes header-burger {
-  to { color: var(--fg); border-color: var(--border); }
+  to { color: #001b3a; border-color: #e2e8f0; }
 }
 
 .brand { display: flex; align-items: center; gap: 10px; color: #fff; }
+/* Arriba el logo va en blanco; al hacerse solida la barra recupera el color. */
+.brand img { filter: brightness(0) invert(1); }
 .brand img { height: 38px; width: auto; }
 
 .site-nav { display: flex; gap: 26px; margin-left: auto; }
 .site-nav a {
   position: relative;
-  color: rgba(255, 255, 255, 0.72);
+  color: #fff;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
