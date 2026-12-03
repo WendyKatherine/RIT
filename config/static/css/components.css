@@ -72,7 +72,8 @@
     animation-timeline: scroll();
     animation-range: 0 160px;
   }
-  .nav-burger {
+  .nav-burger,
+  .theme-toggle {
     animation: header-burger linear forwards;
     animation-timeline: scroll();
     animation-range: 0 160px;
@@ -729,6 +730,7 @@
 }
 .theme-toggle:hover { border-color: var(--red); }
 .theme-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.theme-toggle:disabled { opacity: 0.6; cursor: progress; }
 /* El tamano no decide visibilidad: display se controla por estado.
    Si "display: block" vive en .theme-toggle svg (0-1-1), gana a
    .theme-toggle__icon--dark (0-1-0) y se ven los tres a la vez. */
@@ -749,4 +751,19 @@
 [data-theme="dark"] .brand img { background: var(--logo-plate); padding: 4px 6px; border-radius: 6px; }
 @media (prefers-color-scheme: dark) {
   [data-theme="system"] .brand img { background: var(--logo-plate); padding: 4px 6px; border-radius: 6px; }
+}
+
+/* Transicion temporal al cambiar de tema: la clase la pone y la quita
+   theme-toggle.js durante 300 ms. El primer paint no anima porque la
+   clase no existe hasta que hay un clic. */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-switching,
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition:
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease),
+      border-color 0.25s var(--ease) !important;
+  }
 }
