@@ -1,6 +1,6 @@
 {% load static %}
 <header class="site-header">
-  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+  <input type="checkbox" id="nav-toggle" class="nav-toggle">
   <div class="site-header-inner">
     <a class="brand" href="/" aria-label="RIT Enterprise — inicio">
       <img src="{% static 'img/logo-rit-color.png' %}" alt="RIT Enterprise Solutions">
@@ -59,7 +59,7 @@
     {% for item in nav %}
       {% if item.children %}
       <div class="m-group">
-        <input type="checkbox" id="m-{{ item.route }}" class="m-toggle" aria-hidden="true">
+        <input type="checkbox" id="m-{{ item.route }}" class="m-toggle">
         <label class="m-title" for="m-{{ item.route }}">
           <span>{{ item.label }}</span>
           <svg class="caret" width="13" height="8" viewBox="0 0 9 6" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
