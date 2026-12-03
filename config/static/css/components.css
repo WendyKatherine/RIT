@@ -119,6 +119,19 @@
 
 /* Hamburguesa (checkbox hack — sin JS) */
 .nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
+/* Foco visible sobre el burger cuando el checkbox oculto lo recibe */
+.nav-toggle:focus-visible ~ .site-header-inner .nav-burger {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.nav-panel .m-toggle:focus-visible ~ .m-title {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+@media (min-width: 769px) {
+  /* Sin burger no debe quedar un foco invisible en el tab order */
+  .nav-toggle { display: none; }
+}
 .nav-burger {
   display: none;
   width: 44px;
@@ -180,8 +193,8 @@
 .mq {
   overflow: hidden;
   background: var(--bg-alt);
-  border1px solid var(--border)
-  border1px solid var(--border)
+  border: 1px solid var(--border);
+  border: 1px solid var(--border);
   padding: 18px 0;
 }
 .mq-track {
@@ -325,7 +338,7 @@
 .newsletter { display: flex; flex-direction: column; gap: 10px; }
 .newsletter input {
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: var(--r-10);
   padding: 12px 14px;
   color: #fff;
@@ -362,10 +375,10 @@
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.06em;
-  color: rgba(232, 241, 248, 0.45);
+  color: rgba(232, 241, 248, 0.55);
 }
 .footer-bottom nav { display: flex; gap: 18px; }
-.footer-bottom a { color: rgba(232, 241, 248, 0.45); }
+.footer-bottom a { color: rgba(232, 241, 248, 0.55); }
 .footer-bottom a:hover { color: var(--red); }
 
 /* ------------------------------------------------------------
@@ -396,7 +409,7 @@
 .form-card textarea {
   width: 100%;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: var(--r-10);
   padding: 13px 14px;
   color: #fff;
@@ -406,7 +419,7 @@
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .form-card input::placeholder,
-.form-card textarea::placeholder { color: rgba(255, 255, 255, 0.4); }
+.form-card textarea::placeholder { color: rgba(255, 255, 255, 0.6); }
 .form-card input:focus,
 .form-card select:focus,
 .form-card textarea:focus {
@@ -445,7 +458,7 @@
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.6);
   width: 88px;
   flex: none;
 }
@@ -544,7 +557,7 @@
 .case-foot {
   margin: 20px 0 0;
   padding-top: 18px;
-  border1px solid var(--border)
+  border: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;

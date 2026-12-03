@@ -6,10 +6,10 @@
   </div>
   <div class="partners" style="margin-top:44px">
     <div class="partners-row partners-row--a">
-      {% for i in "12" %}{% for p in value.row_a %}<span class="partner-pill">{% if p.logo %}{% image p.logo max-160x60 as logo_img %}<img src="{{ logo_img.url }}" alt="{{ p.name }}" loading="lazy">{% else %}{% marca_logo p.name as logo %}{% if logo %}<img src="{{ logo }}" alt="{{ p.name }}" loading="lazy">{% else %}{{ p.name }}{% endif %}{% endif %}</span>{% endfor %}{% endfor %}
+      {% for i in "12" %}{% for p in value.row_a %}<span class="partner-pill">{% if p.logo %}{% image p.logo max-160x60 as logo_img %}<img src="{{ logo_img.url }}" alt="{{ p.name }}" width="{{ logo_img.width }}" height="{{ logo_img.height }}" loading="lazy">{% else %}{% marca_logo p.name as logo %}{% if logo %}<img src="{{ logo }}" alt="{{ p.name }}" loading="lazy">{% else %}{{ p.name }}{% endif %}{% endif %}</span>{% endfor %}{% endfor %}
     </div>
     <div class="partners-row partners-row--b">
-      {% for i in "12" %}{% for p in value.row_b %}<span class="partner-pill">{% if p.logo %}{% image p.logo max-160x60 as logo_img %}<img src="{{ logo_img.url }}" alt="{{ p.name }}" loading="lazy">{% else %}{% marca_logo p.name as logo %}{% if logo %}<img src="{{ logo }}" alt="{{ p.name }}" loading="lazy">{% else %}{{ p.name }}{% endif %}{% endif %}</span>{% endfor %}{% endfor %}
+      {% for i in "12" %}{% for p in value.row_b %}<span class="partner-pill">{% if p.logo %}{% image p.logo max-160x60 as logo_img %}<img src="{{ logo_img.url }}" alt="{{ p.name }}" width="{{ logo_img.width }}" height="{{ logo_img.height }}" loading="lazy">{% else %}{% marca_logo p.name as logo %}{% if logo %}<img src="{{ logo }}" alt="{{ p.name }}" loading="lazy">{% else %}{{ p.name }}{% endif %}{% endif %}</span>{% endfor %}{% endfor %}
     </div>
   </div>
 

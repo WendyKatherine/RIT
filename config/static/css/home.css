@@ -241,7 +241,7 @@
   flex: 1 1 230px;
   max-width: 290px;
   background: var(--surface);
-  border1px solid var(--border)
+  border: 1px solid var(--border);
   border-radius: var(--r-16);
   box-shadow: var(--sh-card);
   padding: 26px;
@@ -698,7 +698,7 @@
   flex: none;
   width: min(560px, 78vw);
   background: var(--surface);
-  border1px solid var(--border)
+  border: 1px solid var(--border);
   border-radius: var(--r-20);
   overflow: hidden;
   scroll-snap-align: center;
@@ -727,7 +727,7 @@
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--red);
+  color: var(--accent);
 }
 .case-body h3 {
   margin: 12px 0 10px;
@@ -740,7 +740,7 @@
 .case-foot {
   margin-top: 22px;
   padding-top: 18px;
-  border1px solid var(--border)
+  border: 1px solid var(--border);
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -748,8 +748,8 @@
   justify-content: space-between;
 }
 .case-result { font-size: 14px; font-weight: 600; color: var(--fg); }
-.case-link { font-size: 14px; font-weight: 600; color: var(--blue); }
-.case-link:hover { color: var(--red); }
+.case-link { font-size: 14px; font-weight: 600; color: var(--link); }
+.case-link:hover { color: var(--accent); }
 
 .cases-progress { height: 2px; margin: 0 var(--gutter); background: var(--line); }
 .cases-progress span {

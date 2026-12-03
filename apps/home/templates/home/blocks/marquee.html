@@ -3,7 +3,7 @@
   <div class="mq-track">
     {% for i in "12" %}
       {% for t in value.items %}
-      <span class="mq-item">{% if t.logo %}{% image t.logo max-160x60 as logo_img %}<img src="{{ logo_img.url }}" alt="{{ t.name }}" data-brand="{% marca_slug t.name %}" loading="lazy">{% else %}{% marca_logo_marquee t.name as logo %}{% marca_slug t.name as brand %}{% if logo %}<img src="{{ logo }}" alt="{{ t.name }}" data-brand="{{ brand }}" loading="lazy">{% else %}{{ t.name }}{% endif %}{% endif %}<span class="sep">✦</span></span>
+      <span class="mq-item">{% if t.logo %}{% image t.logo max-160x60 as logo_img %}<img src="{{ logo_img.url }}" alt="{{ t.name }}" width="{{ logo_img.width }}" height="{{ logo_img.height }}" data-brand="{% marca_slug t.name %}" loading="lazy">{% else %}{% marca_logo_marquee t.name as logo %}{% marca_slug t.name as brand %}{% if logo %}<img src="{{ logo }}" alt="{{ t.name }}" data-brand="{{ brand }}" loading="lazy">{% else %}{{ t.name }}{% endif %}{% endif %}<span class="sep">✦</span></span>
       {% endfor %}
     {% endfor %}
   </div>
