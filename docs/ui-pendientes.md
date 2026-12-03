@@ -59,6 +59,8 @@ Por qué el servidor devuelve el siguiente estado: el ciclo y las etiquetas vive
 - Con JS desactivado, el formulario sigue funcionando.
 - Un fallo de red deja el sitio usable.
 
+**Estado:** implementado (2026-12-03). El endpoint responde JSON con `X-Requested-With: fetch`; el formulario sigue funcionando sin JS.
+
 ## 4. Medir el "segundo"
 
 Antes de tocar nada, con DevTools abierto:
