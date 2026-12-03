@@ -31,7 +31,7 @@ Si más adelante se quiere cambio instantáneo, se agrega JS **como mejora**, nu
 - Botón `button.theme-toggle` dentro del formulario, con `aria-label` que anuncie la **acción** ("Cambiar a tema oscuro"), no el estado.
 - Dos SVG hijos: `.theme-toggle__icon--light` y `.theme-toggle__icon--dark`.
 - El botón vive en el header, entre el CTA y el burger, fuera de `.site-nav` para que siga visible en móvil.
-- Logo: `img` dentro de `.brand`. Mientras no exista la variante para oscuro, el plato blanco lo hace legible.
+- Logo: `img` dentro de `.brand`. Arriba va en blanco (silueta por filtro, provisional); en la barra sólida recupera el color. Falta el asset `logo-rit-white.png` para reemplazar el filtro.
 
 ## Orden de implementación
 

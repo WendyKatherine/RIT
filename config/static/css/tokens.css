@@ -94,9 +94,6 @@
   /* Sobre superficies de marca u oscuras (no cambia con el tema) */
   --on-dark: #ffffff;
   --on-dark-muted: rgba(232, 241, 248, 0.8);
-
-  /* Logo a color sobre fondo oscuro: plato claro mientras no exista variante */
-  --logo-plate: transparent;
 }
 
 /* Oscuro explícito */
@@ -121,7 +118,6 @@
   --on-dark: #ffffff;
   --on-dark-muted: rgba(232, 241, 248, 0.8);
 
-  --logo-plate: #ffffff;
   --shadow-rgb: 0, 0, 0;
 
   /* Sombras: más profundas sobre navy, nunca negro puro */
@@ -152,7 +148,6 @@
     --on-dark: #ffffff;
     --on-dark-muted: rgba(232, 241, 248, 0.8);
 
-    --logo-plate: #ffffff;
     --shadow-rgb: 0, 0, 0;
 
     --sh-card: 0 4px 16px rgba(0, 0, 0, 0.3);

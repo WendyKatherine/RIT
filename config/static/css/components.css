@@ -766,14 +766,8 @@
 [data-theme="system"] .theme-toggle__icon--light { display: none; }
 [data-theme="system"] .theme-toggle__icon--system { display: block; }
 
-/* Logo a color sobre fondo oscuro: plato claro mientras no exista variante */
 @media (max-width: 768px) {
   .theme-toggle { width: 36px; height: 36px; }
-}
-
-[data-theme="dark"] .brand img { background: var(--logo-plate); padding: 4px 6px; border-radius: 6px; }
-@media (prefers-color-scheme: dark) {
-  [data-theme="system"] .brand img { background: var(--logo-plate); padding: 4px 6px; border-radius: 6px; }
 }
 
 /* Transicion temporal al cambiar de tema: la clase la pone y la quita
