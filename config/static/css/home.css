@@ -742,7 +742,7 @@
 .case-foot {
   margin-top: 22px;
   padding-top: 18px;
-  border: 1px solid var(--border);
+  border: 1px solid rgb(255 255 255 / 0%);
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
