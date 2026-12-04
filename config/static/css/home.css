@@ -681,7 +681,9 @@
 .cases-index .slash { display: inline-block; transform: rotate(30deg); color: var(--fg-muted); }
 .cases-total { color: var(--fg-muted); }
 
-.cases-viewport { overflow: visible; }
+/* Recorta el riel cuando GSAP lo desplaza: sin esto las tarjetas
+   extienden el documento y aparece scroll horizontal en toda la pagina. */
+.cases-viewport { overflow-x: clip; }
 .cases-track {
   display: flex;
   gap: 32px;
@@ -740,7 +742,7 @@
 .case-foot {
   margin-top: 22px;
   padding-top: 18px;
-  border: 1px solid var(--border);
+  border: 1px solid rgb(255 255 255 / 0%);
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
