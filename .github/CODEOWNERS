@@ -1,0 +1,12 @@
+# CODEOWNERS — quién revisa qué
+# Formato: <patrón> <@usuario>
+# Actúa solo si en Settings → Branches se activa "Require review from Code Owners".
+
+# Infraestructura, CI/CD y documentación técnica
+/.github/            @sergiorivfer
+/docs/               @sergiorivfer
+
+# Aplicación (Wagtail, plantillas, estáticos, tests)
+/apps/               @WendyKatherine
+/config/             @WendyKatherine
+/tests/              @WendyKatherine

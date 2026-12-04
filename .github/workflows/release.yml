@@ -1,0 +1,72 @@
+name: Release
+
+# Crea un tag vX.Y.Z sobre el ultimo commit de main y publica las notas
+# generadas a partir de los PRs mergeados. Manual a proposito: un release
+# marca el punto exacto que se quiere publicar en produccion.
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Tipo de version"
+        required: true
+        type: choice
+        default: minor
+        options: [patch, minor, major]
+      confirm:
+        description: "Escribe SI para confirmar el tag sobre main"
+        required: true
+        default: "NO"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: ${{ inputs.confirm == 'SI' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main con historial y tags
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Calcular version y crear tag
+        id: ver
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          set -euo pipefail
+          git fetch --tags --force
+          last=$(git tag -l 'v*' --sort=-v:refname | head -1 || true)
+          if [ -z "$last" ]; then last="v0.0.0"; fi
+          echo "ultimo tag: $last"
+          IFS=. read -r major minor patch <<< "${last#v}"
+          case "$BUMP" in
+            major) major=$((major+1)); minor=0; patch=0 ;;
+            minor) minor=$((minor+1)); patch=0 ;;
+            patch) patch=$((patch+1)) ;;
+            *) echo "bump invalido"; exit 1 ;;
+          esac
+          next="v${major}.${minor}.${patch}"
+          echo "nuevo tag: $next"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$next" -m "Release $next"
+          git push origin "$next"
+          echo "tag=$next" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar release con notas automaticas
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          gh release create "${{ steps.ver.outputs.tag }}" \
+            --target main \
+            --generate-notes \
+            --title "${{ steps.ver.outputs.tag }}"
+          echo "RELEASE_OK ${{ steps.ver.outputs.tag }}"
