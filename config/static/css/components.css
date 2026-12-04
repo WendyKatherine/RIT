@@ -262,10 +262,47 @@
 .mq-item img[data-brand="hp"] { height: 60px; }
 
 /* Marquee de aliados (filas dobles) */
-.partners { display: flex; flex-direction: column; gap: 18px; overflow: hidden; }
+/* Franja de marcas: superficie clara fija, igual que el marquee.
+   La seccion conserva el fondo del tema; solo la franja es clara. */
+.partners {
+  --allies-bg: #eff3f9;
+  --surface: #ffffff;
+  --fg-muted: #5a6b7a;
+  --border: #e2e8f0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: hidden;
+  background: var(--allies-bg);
+  border: 1px solid #e2e8f0;
+  padding: 18px 0;
+}
+.section-partners{
+  padding: 100px 0;
+}
+/* Fundido en los bordes, contra el fondo de la franja */
+.partners::before,
+.partners::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(24px, 6vw, 72px);
+  z-index: 2;
+  pointer-events: none;
+}
+.partners::before {
+  left: 0;
+  background: linear-gradient(to right, var(--allies-bg) 0%, transparent 100%);
+}
+.partners::after {
+  right: 0;
+  background: linear-gradient(to left, var(--allies-bg) 0%, transparent 100%);
+}
 .partners-row { display: flex; width: max-content; }
-.partners-row--a { animation: marquee 34s linear infinite; }
-.partners-row--b { animation: marquee-rev 24s linear infinite; }
+.partners-row--a { animation: marquee 60s linear infinite; }
+.partners-row--b { animation: marquee-rev 45s linear infinite; }
 .partners:hover .partners-row { animation-play-state: paused; }
 .partner-pill {
   flex: none;
@@ -275,15 +312,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
   font-weight: 600;
   font-size: 13px;
   letter-spacing: 0.08em;
   color: var(--fg-muted);
   opacity: 0.55;
-  transition: all 0.3s ease;
+  transition: all 1s ease;
 }
 .partner-pill:hover {
   opacity: 1;
@@ -291,7 +325,8 @@
   border-color: var(--blue);
   color: var(--fg);
 }
-.partner-pill img { max-width: 116px; max-height: 46px; object-fit: contain; filter: grayscale(1); transition: filter 0.3s ease; }
+/* Alto comun: 35px para todos; el ancho se ajusta por proporcion */
+.partner-pill img { height: 35px; max-height: 35px; width: auto; max-width: 116px; object-fit: contain; filter: grayscale(1); transition: filter 1s ease; }
 .partner-pill:hover img { filter: none; }
 .case-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
