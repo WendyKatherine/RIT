@@ -1,5 +1,6 @@
 {% load icons wagtailimages_tags %}
-<section class="hero" id="top" data-hero-slider data-autoplay="{{ self.autoplay_seconds }}">
+<section class="hero" id="top" data-hero-slider data-autoplay="{{ self.autoplay_seconds }}"
+         role="region" aria-roledescription="carrusel" aria-label="Carrusel de portada">
   <div class="hero-bg-glow" aria-hidden="true"></div>
 
   {# Anillos ASCII: canvas 2D (config/static/js/hero-ascii-rings.js) #}
@@ -9,7 +10,8 @@
 
   <div class="hero-slides">
     {% for s in self.slides %}
-    <div class="hero-slide hs-{{ forloop.counter }}">
+    <div class="hero-slide hs-{{ forloop.counter }}" role="group" aria-roledescription="diapositiva"
+         aria-label="{{ forloop.counter }} de {{ self.slides|length }}">
       {% if s.image %}
         {% image s.image fill-1600x900 as bg %}
         <div class="hero-slide-bg" aria-hidden="true" style="background-image:url('{{ bg.url }}')"></div>
@@ -27,6 +29,7 @@
             <div class="hero-nav">
               <button type="button" class="icon-btn icon-btn--light nav-label" data-hero-prev aria-label="Slide anterior">←</button>
               <button type="button" class="icon-btn icon-btn--light nav-label" data-hero-next aria-label="Slide siguiente">→</button>
+              <button type="button" class="icon-btn icon-btn--light nav-label" data-hero-pause aria-label="Pausar el carrusel" hidden>❚❚</button>
             </div>
           </div>
           <div class="hero-side">
