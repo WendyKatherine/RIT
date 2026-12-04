@@ -1,8 +1,9 @@
 name: Deploy Producción
 
-# Manual a propósito: producción solo se publica cuando alguien lo decide.
-# Si el repo tiene el environment `production` con "Required reviewers",
-# el job queda en espera hasta que un reviewer apruebe.
+# Se dispara automáticamente cuando CI termina OK en main (igual que staging),
+# y también a mano con "Run workflow" para republicar un commit concreto.
+# Con el environment `production` + "Required reviewers", cada deploy aparece
+# en Actions y en la pestaña Deployments del repo, esperando aprobación.
 on:
   workflow_dispatch:
     inputs:
@@ -10,6 +11,10 @@ on:
         description: "Rama o commit a desplegar (debe estar contenido en main)"
         required: false
         default: main
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
 
 # Evita dos deploys simultáneos pisándose.
 concurrency:
@@ -18,31 +23,38 @@ concurrency:
 
 permissions:
   contents: read
+  deployments: write
 
 jobs:
   deploy-prod:
+    # En el disparo automático solo corre si el CI terminó en success.
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    environment: production
+    environment:
+      name: production
+      url: https://ritenterprise.com.co/es/
     steps:
       - name: Desplegar en producción (VPS Contabo)
         env:
           KEY: ${{ secrets.VPS_SSH_KEY }}
           HOST: ${{ secrets.VPS_HOST }}
           USER: ${{ secrets.VPS_USER }}
-          REF: ${{ inputs.ref }}
+          REF: ${{ inputs.ref || 'main' }}
         run: |
           set -euo pipefail
           mkdir -p ~/.ssh
           printf '%s\n' "$KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
 
+          echo "origen: ${{ github.event_name }} | ref: ${REF} | commit CI: ${{ github.event.workflow_run.head_sha || 'n/a' }}"
+
           # El script remoto va por stdin para que `set -e` corte el despliegue
           # ante cualquier fallo y no quede producción a medias.
           ssh -i ~/.ssh/deploy_key \
               -o StrictHostKeyChecking=no \
               -o UserKnownHostsFile=/dev/null \
-              "${USER}@${HOST}" "REF='${REF:-main}' bash -s" <<'REMOTE'
+              "${USER}@${HOST}" "REF='${REF}' bash -s" <<'REMOTE'
           set -euo pipefail
           cd /opt/rit
 
@@ -57,6 +69,12 @@ jobs:
             echo "DEPLOY_FAIL: $TARGET no está contenido en origin/main"
             echo "Primero hay que mergear su PR a main."
             exit 1
+          fi
+
+          # Si ya está desplegado, no repetir trabajo (merges seguidos).
+          if [ "$(git rev-parse HEAD)" = "$TARGET" ]; then
+            echo "DEPLOY_SKIP ya está en $TARGET"
+            exit 0
           fi
 
           # Cambios locales en archivos versionados romperian el reset silenciosamente.
