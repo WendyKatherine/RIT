@@ -229,3 +229,6 @@ ul, ol { list-style: none; }
   white-space: nowrap;
   border: 0;
 }
+
+/* El atributo hidden debe ganar a cualquier display de componente */
+[hidden] { display: none !important; }
