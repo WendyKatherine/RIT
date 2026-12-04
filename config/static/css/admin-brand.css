@@ -1,0 +1,27 @@
+/* ============================================================
+   Admin de Wagtail — marca RIT
+   Wagtail deriva todos los tonos de las triadas HSL base, asi que
+   se sobreescriben las triadas y no cada shade por separado.
+   Azul de marca #0069b4 = hsl(205 100% 35.3%)
+   Rojo de marca #e30613 = hsl(356.4 94.8% 45.7%)
+   ============================================================ */
+:root,
+[data-theme="light"],
+[data-theme="dark"] {
+  --w-color-primary-hue: 205;
+  --w-color-primary-saturation: 100%;
+  --w-color-primary-lightness: 35.3%;
+
+  --w-color-secondary-hue: 356.4;
+  --w-color-secondary-saturation: 94.8%;
+  --w-color-secondary-lightness: 45.7%;
+}
+
+/* La barra lateral es oscura en ambos temas: el logo va en blanco.
+   Cuando exista logo-rit-white.png, se cambia el src y se quita el filtro. */
+.admin-brand-logo {
+  display: block;
+  height: 26px;
+  width: auto;
+  filter: brightness(0) invert(1);
+}

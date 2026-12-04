@@ -218,7 +218,7 @@ DATA_UPLOAD_MAX_NUMBER_FIELDS = 10_000
 
 # Wagtail settings
 
-WAGTAIL_SITE_NAME = "RIT Enterprise"
+WAGTAIL_SITE_NAME = "RIT Enterprise Solutions S.A.S"
 
 # Internacionalización: las páginas se sirven con prefijo de idioma (/es/, /en/).
 WAGTAIL_I18N_ENABLED = True
