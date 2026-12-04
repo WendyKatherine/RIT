@@ -22,44 +22,46 @@
       {% endfor %}
     </nav>
     <a class="btn header-cta" href="/contacto">Cotizar</a>
-    <form class="theme-form" method="post" action="{% url 'set_theme' next_theme %}">
-      {% csrf_token %}
-      <input type="hidden" name="next" value="{{ request.get_full_path }}">
-      <button class="theme-toggle" type="submit"
-              aria-label="{{ theme_toggle_label }}" title="{{ theme_toggle_label }}">
-        <svg class="theme-toggle__icon--light" viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="2" stroke-linecap="round"
-             stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M12 2v2"/><path d="M12 20v2"/>
-          <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
-          <path d="M2 12h2"/><path d="M20 12h2"/>
-          <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-        </svg>
-        <svg class="theme-toggle__icon--dark" viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="2" stroke-linecap="round"
-             stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-        </svg>
-        <svg class="theme-toggle__icon--system" viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="2" stroke-linecap="round"
-             stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor" stroke="none"/>
-        </svg>
-      </button>
-      <span class="visually-hidden" role="status" aria-live="polite"
-            data-theme-status>{{ theme_status }}</span>
-    </form>
-    <label class="nav-burger" for="nav-toggle" aria-label="Abrir menú">
-      <span></span><span></span><span></span>
-    </label>
+    <div class="wrapper-mobile-menu">
+      <form class="theme-form" method="post" action="{% url 'set_theme' next_theme %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="theme-toggle" type="submit"
+                aria-label="{{ theme_toggle_label }}" title="{{ theme_toggle_label }}">
+          <svg class="theme-toggle__icon--light" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2"/><path d="M12 20v2"/>
+            <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+            <path d="M2 12h2"/><path d="M20 12h2"/>
+            <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <svg class="theme-toggle__icon--dark" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg class="theme-toggle__icon--system" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+        <span class="visually-hidden" role="status" aria-live="polite"
+              data-theme-status>{{ theme_status }}</span>
+      </form>
+      <label class="nav-burger" for="nav-toggle" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </label>
+    </div>
   </div>
   <nav class="nav-panel" aria-label="Menú móvil">
     {% for item in nav %}
       {% if item.children %}
       <div class="m-group">
-        <input type="checkbox" id="m-{{ item.route }}" class="m-toggle">
+        <input type="radio" name="m-nav-accordion" id="m-{{ item.route }}" class="m-toggle">
         <label class="m-title" for="m-{{ item.route }}">
           <span>{{ item.label }}</span>
           <svg class="caret" width="13" height="8" viewBox="0 0 9 6" aria-hidden="true"><path d="M1 1l3.5 3.5L8 1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>

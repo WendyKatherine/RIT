@@ -72,6 +72,11 @@
     animation-timeline: scroll();
     animation-range: 0 160px;
   }
+  .brand img {
+    animation: logo-tone linear forwards;
+    animation-timeline: scroll();
+    animation-range: 0 160px;
+  }
   .nav-burger,
   .theme-toggle {
     animation: header-burger linear forwards;
@@ -83,27 +88,32 @@
   to {
     padding-top: 7px;
     padding-bottom: 7px;
-    background-color: var(--bg-alt);
+    background-color: #ffffff;
     backdrop-filter: blur(0px);
     -webkit-backdrop-filter: blur(0px);
-    border-color: var(--border);
+    border-color: #e2e8f0;
     box-shadow: 0 12px 30px rgba(var(--shadow-rgb), 0.14);
   }
 }
+@keyframes logo-tone {
+  to { filter: none; }
+}
 @keyframes header-ink {
-  to { color: var(--fg); }
+  to { color: #001b3a; }
 }
 @keyframes header-burger {
-  to { color: var(--fg); border-color: var(--border); }
+  to { color: #001b3a; border-color: #e2e8f0; }
 }
 
 .brand { display: flex; align-items: center; gap: 10px; color: #fff; }
+/* Arriba el logo va en blanco; al hacerse solida la barra recupera el color. */
+.brand img { filter: brightness(0) invert(1); }
 .brand img { height: 38px; width: auto; }
 
 .site-nav { display: flex; gap: 26px; margin-left: auto; }
 .site-nav a {
   position: relative;
-  color: rgba(255, 255, 255, 0.72);
+  color: #fff;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -175,9 +185,9 @@
 }
 .nav-panel a {
   color: #fff;
-  font-size: 26px;
-  font-weight: 900;
-  text-transform: uppercase;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: capitalize;
   letter-spacing: 0.02em;
   border-bottom: 2px solid transparent;
 }
@@ -634,7 +644,9 @@
 @media (max-width: 768px) {
   /* Nav -> burger (global, no solo en el home) */
   .site-nav { display: none; }
-  .nav-burger { display: flex; }
+  .nav-burger { display: flex; margin-left: 0; }
+  .site-header-inner { justify-content: space-between; }
+  .theme-form { margin-left: auto; }
   .site-header-inner .header-cta { display: none; }
 
   /* Al abrir el menú, el fondo no hace scroll */
@@ -654,9 +666,9 @@
   .nav-panel > a:not(.btn) {
     width: 100%;
     padding: 16px 2px;
-    font-size: 22px;
-    font-weight: 900;
-    text-transform: uppercase;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: capitalize;
     letter-spacing: 0.02em;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
@@ -677,13 +689,19 @@
     width: 100%;
     margin: 0;
     padding: 16px 2px;
-    font-size: 22px;
-    font-weight: 900;
+    font-size: 18px;
+    font-weight: 700;
     letter-spacing: 0.02em;
-    text-transform: uppercase;
+    text-transform: capitalize;
     color: #fff;
     cursor: pointer;
   }
+
+  .wrapper-mobile-menu {
+    display: flex;
+    gap: 10px;
+  }
+
   .nav-panel .m-group .m-title .caret { transition: transform 0.25s var(--ease); }
   .nav-panel .m-toggle:checked ~ .m-title .caret { transform: rotate(180deg); }
   /* Misma animación que el dropdown de desktop: fade + slide */
@@ -756,14 +774,8 @@
 [data-theme="system"] .theme-toggle__icon--light { display: none; }
 [data-theme="system"] .theme-toggle__icon--system { display: block; }
 
-/* Logo a color sobre fondo oscuro: plato claro mientras no exista variante */
 @media (max-width: 768px) {
   .theme-toggle { width: 36px; height: 36px; }
-}
-
-[data-theme="dark"] .brand img { background: var(--logo-plate); padding: 4px 6px; border-radius: 6px; }
-@media (prefers-color-scheme: dark) {
-  [data-theme="system"] .brand img { background: var(--logo-plate); padding: 4px 6px; border-radius: 6px; }
 }
 
 /* Transicion temporal al cambiar de tema: la clase la pone y la quita

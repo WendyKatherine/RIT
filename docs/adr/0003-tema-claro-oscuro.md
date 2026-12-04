@@ -71,3 +71,9 @@ Reglas:
 - **Dos hojas de estilo:** duplica mantenimiento y garantiza divergencia.
 - **Filtro CSS de inversión:** rompe imágenes, marca y contraste.
 - **Aplicar el tema con JS al cargar:** produce flash blanco en oscuro.
+
+## Actualización 2026-12-03
+
+- Se eliminó `--logo-plate`: la barra sólida pasó a blanco fijo (`#ffffff`) con tinta `#001b3a` en ambos temas, así que el logo a color ya se lee sin plato.
+- Arriba, sobre el hero, el logo se muestra como silueta blanca con `filter: brightness(0) invert(1)`. Es provisional hasta que exista `config/static/img/logo-rit-white.png`.
+- Motivo: el plato blanco detrás de una silueta blanca volvía el logo invisible en tema oscuro, y su `padding` desplazaba el header.
