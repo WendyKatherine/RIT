@@ -1,11 +1,9 @@
 """Context processors globales — navegación y footer del sitio.
 
-El NAV sigue el árbol de navegación aprobado: ítems con dropdown (Soluciones ·
-Productos · Servicios · Consultoría) y enlaces directos (Inicio · Nosotros ·
-Contacto). El estilo del menú lo define components.css (base de Wendy).
+El menú y el footer se construyen desde el árbol de páginas de Wagtail:
+orden = orden del árbol, visibilidad = show_in_menus. No hay listas de
+enlaces hardcodeadas (D-05).
 """
-
-from typing import Any
 
 from django.http import HttpRequest
 
@@ -17,86 +15,11 @@ from apps.common.theme import (
     theme_status_label,
 )
 
-NAV: list[dict[str, Any]] = [
-    {"label": "Inicio", "href": "/", "route": "home"},
-    {
-        "label": "Soluciones",
-        "route": "soluciones",
-        "children": [
-            {
-                "label": "Multicloud e Infraestructura",
-                "href": "/soluciones/multicloud-infraestructura/",
-            },
-            {"label": "Ciberseguridad", "href": "/soluciones/ciberseguridad/"},
-            {"label": "Comunicaciones Avanzadas", "href": "/soluciones/comunicaciones-avanzadas/"},
-            {
-                "label": "Espacios de Trabajo Inteligentes",
-                "href": "/soluciones/espacios-de-trabajo/",
-            },
-            {"label": "Digitalización de Procesos", "href": "/soluciones/digitalizacion-procesos/"},
-        ],
-    },
-    {
-        "label": "Productos",
-        "route": "productos",
-        "children": [
-            {"label": "Centros de Datos", "href": "/productos/centros-de-datos/"},
-            {"label": "Usuario Final", "href": "/productos/usuario-final/"},
-            {"label": "Dell APEX", "href": "/productos/dell-apex/"},
-        ],
-    },
-    {
-        "label": "Servicios",
-        "route": "servicios",
-        "children": [
-            {"label": "Centro de Servicios", "href": "/servicios/centro-de-servicios/"},
-            {"label": "Monitoreo y Gestión", "href": "/servicios/monitoreo-gestion/"},
-            {"label": "Instalación e Implementación", "href": "/servicios/instalacion/"},
-            {"label": "Servicios Postventa", "href": "/servicios/postventa/"},
-        ],
-    },
-    {
-        "label": "Consultoría",
-        "route": "consultoria",
-        "children": [
-            {
-                "label": "Continuidad de Negocio (BCP/DRP)",
-                "href": "/consultoria/continuidad-negocio/",
-            },
-            {"label": "Plan Estratégico de TI", "href": "/consultoria/plan-estrategico/"},
-            {
-                "label": "Arquitectura e Integración",
-                "href": "/consultoria/arquitectura-integracion/",
-            },
-            {"label": "Migraciones SAP", "href": "/consultoria/migraciones-sap/"},
-        ],
-    },
-    {"label": "Nosotros", "href": "/nosotros/", "route": "nosotros"},
-    {"label": "Contacto", "href": "/contacto/", "route": "contacto"},
-]
-
-# Columnas del footer derivadas del árbol del menú (NAV) — una sola fuente de verdad.
-FOOTER_SECTIONS = [item for item in NAV if item.get("children")]
-
-FOOTER_COMPANY = [
-    {"label": "Inicio", "href": "/"},
-    {"label": "Nosotros", "href": "/nosotros/"},
-    {"label": "Contacto", "href": "/contacto/"},
-]
-
-FOOTER_LEGAL = [
-    {"label": "Política de Tratamiento de Datos", "href": "/politicas/tratamiento-datos/"},
-    {"label": "Términos y Condiciones", "href": "/politicas/terminos-condiciones/"},
-    {"label": "Código de Ética y Buena Conducta", "href": "/politicas/codigo-etica/"},
-    {"label": "Política SIG", "href": "/politicas/politica-sig/"},
-]
-
 
 def global_nav(request: HttpRequest) -> dict:
-    """Expone menu y footer derivados del arbol, con el NAV legado de fallback."""
-    nav = menu_for_request(request) or NAV
-    legal = legal_links(request) or FOOTER_LEGAL
-    return {"nav": nav, **footer_from_nav(nav, legal)}
+    """Expone menú y footer derivados del árbol de páginas."""
+    nav = menu_for_request(request)
+    return {"nav": nav, **footer_from_nav(nav, legal_links(request))}
 
 
 def seo(request: object) -> dict:
