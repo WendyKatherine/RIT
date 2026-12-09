@@ -1,0 +1,67 @@
+name: Diagnostico Produccion
+
+on:
+  workflow_dispatch:
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Leer estado de produccion (solo lectura)
+        env:
+          KEY: ${{ secrets.VPS_SSH_KEY }}
+          HOST: ${{ secrets.VPS_HOST }}
+          USER: ${{ secrets.VPS_USER }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh -i ~/.ssh/deploy_key \
+              -o StrictHostKeyChecking=no \
+              -o UserKnownHostsFile=/dev/null \
+              "${USER}@${HOST}" 'bash -s' <<'REMOTE'
+          set -uo pipefail
+          cd /opt/rit
+
+          echo "== COMMIT DESPLEGADO =="
+          git log -1 --format='%h %ci %s'
+
+          echo
+          echo "== SETTINGS DEL PROCESO =="
+          PID="$(systemctl show -p MainPID --value rit-prod)"
+          echo "MainPID=${PID}"
+          if [ -n "${PID:-}" ] && [ "$PID" != "0" ]; then
+            tr '\0' '\n' < "/proc/$PID/environ" | grep -E '^DJANGO_(SETTINGS_MODULE|DEBUG)=' \
+              || echo "(sin DJANGO_SETTINGS_MODULE en el proceso)"
+          fi
+
+          echo
+          echo
+          echo "== STAGING =="
+          if [ -d /opt/rit-staging ]; then
+            (cd /opt/rit-staging && git log -1 --format='%h %ci %s') || echo "(sin repo en staging)"
+            PID2="$(systemctl show -p MainPID --value rit-staging)"
+            echo "MainPID=${PID2}"
+            if [ -n "${PID2:-}" ] && [ "$PID2" != "0" ]; then
+              tr '\0' '\n' < "/proc/$PID2/environ" | grep -E '^DJANGO_(SETTINGS_MODULE|DEBUG)=' \
+                || echo "(sin DJANGO_SETTINGS_MODULE en staging)"
+            fi
+          else
+            echo "(no existe /opt/rit-staging)"
+          fi
+
+          echo "== MIGRACIONES (home) =="
+          DJANGO_SETTINGS_MODULE=config.settings.production uv run python manage.py showmigrations home \
+            | tail -4 || echo "(no se pudieron leer las migraciones)"
+
+          echo
+          echo
+          echo "== PROXY (X-Forwarded-Proto) =="
+          grep -RIl "X-Forwarded-Proto" /etc/nginx/ 2>/dev/null || echo "(no se encontro en /etc/nginx)"
+
+          echo "== HEADERS HTTPS =="
+          curl -sSI https://ritenterprise.com.co/es/ \
+            | grep -iE '^(strict-transport-security|content-type-options|referrer-policy|x-frame-options|location):' \
+            || echo "(sin headers de seguridad: D-03 no esta desplegado)"
+          REMOTE
