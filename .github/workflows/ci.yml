@@ -49,9 +49,9 @@ jobs:
       - name: Migraciones al día
         run: uv run python manage.py makemigrations --check --dry-run
 
-      - name: Check de despliegue (settings de produccion)
+      - name: Check de despliegue (produccion, avisos aceptados)
         env:
-          DJANGO_SETTINGS_MODULE: config.settings.production
+          DJANGO_SETTINGS_MODULE: config.settings.ci_check
           DJANGO_SECRET_KEY: "ci-only-secret-key-not-for-production-0123456789abcdefghij"
           DJANGO_ALLOWED_HOSTS: example.com
           DATABASE_URL: postgres://rit:rit@localhost:5432/rit_website

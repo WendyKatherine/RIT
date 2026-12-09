@@ -21,6 +21,10 @@ CSRF_COOKIE_SECURE = True
 # a que expire el max-age; no se puede deshacer desde el servidor.
 SECURE_HSTS_SECONDS = env.int("DJANGO_SECURE_HSTS_SECONDS", default=31536000)
 SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+# No se activan includeSubDomains ni preload por decision del proyecto:
+# incluir subdominios sin inventario puede dejar inaccesibles los que no
+# sirvan HTTPS, y preload es una decision de ops. El check de CI silencia
+# solo esos dos avisos (config/settings/ci_check.py).
 SECURE_HSTS_PRELOAD = False
 
 SECURE_CONTENT_TYPE_NOSNIFF = True
