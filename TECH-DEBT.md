@@ -8,10 +8,10 @@
 
 | Prioridad | Entradas |
 |---|---|
-| Alta | D-02 · D-03 · D-04 · D-05 · D-06 · D-07 |
+| Alta | D-02 · D-03 · D-04 · D-06 · D-07 |
 | Media | D-08 · D-11 · D-14 |
 | Baja | D-09 · D-10 · D-12 · D-13 |
-| Pagadas | D-01 |
+| Pagadas | D-01 · D-05 |
 
 ## Registro
 
@@ -65,6 +65,7 @@
 - **Fix propuesto:** construir el menú desde `page.get_children().live()` / ancestros y un ajuste de Wagtail para orden/visibilidad; dejar `NAV` solo como fallback.
 - **Prioridad:** alta.
 - **Trigger:** próxima página nueva o cambio de slug.
+- **Estado:** pagada (2026-12-09). Menú y footer desde el árbol; la migración 0046 marca y ordena las páginas; sin listas hardcodeadas ni fallback.
 
 ### D-06 — Formulario de contacto y newsletter sin backend
 
