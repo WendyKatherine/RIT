@@ -12,6 +12,6 @@ proyecto, no un olvido:
 Cualquier otro aviso de seguridad sigue fallando el check.
 """
 
-from .production import *  # noqa: F403
+from .production import *
 
 SILENCED_SYSTEM_CHECKS = ["security.W005", "security.W021"]
