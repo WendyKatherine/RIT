@@ -52,7 +52,7 @@ jobs:
           fi
 
           echo "== MIGRACIONES (home) =="
-          DJANGO_SETTINGS_MODULE=config.settings.production uv run python manage.py showmigrations home \
+          DJANGO_SETTINGS_MODULE=config.settings.production /root/.local/bin/uv run python manage.py showmigrations home \
             | tail -4 || echo "(no se pudieron leer las migraciones)"
 
           echo
@@ -60,8 +60,12 @@ jobs:
           echo "== PROXY (X-Forwarded-Proto) =="
           grep -RIl "X-Forwarded-Proto" /etc/nginx/ 2>/dev/null || echo "(no se encontro en /etc/nginx)"
 
+          echo
+          echo "== REDIRECT HTTP =="
+          curl -sSI http://ritenterprise.com.co/es/ | head -1
+
           echo "== HEADERS HTTPS =="
           curl -sSI https://ritenterprise.com.co/es/ \
-            | grep -iE '^(strict-transport-security|content-type-options|referrer-policy|x-frame-options|location):' \
+            | grep -iE '^(strict-transport-security|x-content-type-options|referrer-policy|x-frame-options|location):' \
             || echo "(sin headers de seguridad: D-03 no esta desplegado)"
           REMOTE
