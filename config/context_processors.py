@@ -9,7 +9,7 @@ from typing import Any
 
 from django.http import HttpRequest
 
-from apps.common.navigation import menu_for_request
+from apps.common.navigation import footer_from_nav, legal_links, menu_for_request
 from apps.common.theme import (
     get_cookie_theme,
     theme_action_label,
@@ -93,18 +93,10 @@ FOOTER_LEGAL = [
 
 
 def global_nav(request: HttpRequest) -> dict:
-    """Expone el menu del arbol y el footer en todas las plantillas.
-
-    Mientras el arbol no tenga paginas marcadas con show_in_menus, cae al
-    NAV legado: el sitio se ve igual y la migracion de datos puede entrar
-    sin romper nada.
-    """
-    return {
-        "nav": menu_for_request(request) or NAV,
-        "footer_sections": FOOTER_SECTIONS,
-        "footer_company": FOOTER_COMPANY,
-        "footer_legal": FOOTER_LEGAL,
-    }
+    """Expone menu y footer derivados del arbol, con el NAV legado de fallback."""
+    nav = menu_for_request(request) or NAV
+    legal = legal_links(request) or FOOTER_LEGAL
+    return {"nav": nav, **footer_from_nav(nav, legal)}
 
 
 def seo(request: object) -> dict:

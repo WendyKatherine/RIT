@@ -68,3 +68,41 @@ def menu_for_request(request: HttpRequest) -> list[dict[str, Any]]:
     if not pages:
         return []
     return menu_from_pages(pages, root)
+
+
+def legal_links(request: HttpRequest) -> list[dict[str, str]]:
+    """Links legales: hijas de la pagina de politicas, sin marcarlas en el menu."""
+    site = Site.find_for_request(request)
+    if site is None or site.root_page is None:
+        return []
+
+    root = site.root_page
+    policies = (
+        Page.objects.live()
+        .filter(slug="politicas", path__startswith=root.path)
+        .order_by("path")
+        .first()
+    )
+    if policies is None:
+        return []
+    return [
+        {"label": page.title, "href": page.url}
+        for page in policies.get_children().live().order_by("path")
+    ]
+
+
+def footer_from_nav(
+    nav: list[dict[str, Any]], legal: list[dict[str, str]]
+) -> dict[str, list[dict[str, Any]]]:
+    """Reparte el menu en columnas de footer.
+
+    Con hijos -> seccion con sublinks. Sin hijos -> columna Compania
+    (Inicio entra por ahi porque no tiene hijas).
+    """
+    sections = [item for item in nav if item.get("children")]
+    company = [item for item in nav if not item.get("children")]
+    return {
+        "footer_sections": sections,
+        "footer_company": company,
+        "footer_legal": legal,
+    }

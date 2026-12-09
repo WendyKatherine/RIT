@@ -1,8 +1,9 @@
 """Tests del menu construido desde el arbol (sin base de datos)."""
 
 from types import SimpleNamespace
+from typing import Any
 
-from apps.common.navigation import menu_from_pages
+from apps.common.navigation import footer_from_nav, menu_from_pages
 
 
 def _page(pk: int, path: str, depth: int, title: str, slug: str, url: str) -> SimpleNamespace:
@@ -49,3 +50,43 @@ def test_orphan_page_is_ignored() -> None:
     menu = menu_from_pages([huerfana], root)
 
     assert [item["label"] for item in menu] == ["Inicio"]
+
+
+def test_footer_splits_sections_and_company() -> None:
+    """Con hijos es columna de seccion; sin hijos cae en Compania."""
+    nav: list[dict[str, Any]] = [
+        {"label": "Inicio", "href": "/es/", "route": "home", "children": []},
+        {
+            "label": "Soluciones",
+            "href": "/es/soluciones/",
+            "route": "soluciones",
+            "children": [{"label": "Cloud", "href": "/es/soluciones/cloud/"}],
+        },
+        {
+            "label": "Nosotros",
+            "href": "/es/nosotros/",
+            "route": "nosotros",
+            "children": [],
+        },
+    ]
+    legal: list[dict[str, str]] = [{"label": "Politica", "href": "/es/politicas/x/"}]
+
+    footer = footer_from_nav(nav, legal)
+
+    assert [s["label"] for s in footer["footer_sections"]] == ["Soluciones"]
+    assert footer["footer_sections"][0]["children"][0]["label"] == "Cloud"
+    assert [c["label"] for c in footer["footer_company"]] == ["Inicio", "Nosotros"]
+    assert footer["footer_legal"][0]["label"] == "Politica"
+
+
+def test_footer_handles_legacy_nav_without_children_key() -> None:
+    """El NAV legado no trae la clave children en los items directos."""
+    nav: list[dict[str, Any]] = [
+        {"label": "Inicio", "href": "/"},
+        {"label": "Nosotros", "href": "/nosotros/"},
+    ]
+
+    footer = footer_from_nav(nav, [])
+
+    assert [c["label"] for c in footer["footer_company"]] == ["Inicio", "Nosotros"]
+    assert footer["footer_sections"] == []
