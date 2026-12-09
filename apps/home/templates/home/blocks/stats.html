@@ -1,3 +1,4 @@
+{% load wagtailimages_tags %}
 <section class="section section--light">
   <div class="stats-bg-dots" aria-hidden="true"></div>
   <div class="stats-bg-glow" aria-hidden="true"></div>
@@ -7,8 +8,14 @@
         <span class="badge badge--bar rit-rv">{{ value.badge|default:"02 · Resultados" }}</span>
         <h2 class="h-display h-display--lg h-display--navy rit-rv" style="margin-top:20px;max-width:24ch">{{ value.title_pre|default:"Números que respaldan nuestra" }} <span class="grad-text">{{ value.title_hi|default:"experiencia." }}</span></h2>
       </div>
-      <div class="stats-media" aria-hidden="true">
-        <span class="stats-media-ph">Imagen 4:5 · equipo en operación</span>
+      <div class="stats-media">
+        {% if value.image %}
+          {% image value.image fill-800x1000 as stats_img %}
+          <img src="{{ stats_img.url }}" width="{{ stats_img.width }}" height="{{ stats_img.height }}"
+               alt="{{ value.image_alt }}" loading="lazy">
+        {% else %}
+          <span class="stats-media-ph" aria-hidden="true">Imagen 4:5 · equipo en operación</span>
+        {% endif %}
       </div>
       <div class="stats-grid">
       {% for st in self.stats %}
