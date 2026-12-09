@@ -22,9 +22,22 @@ class HomeTests(WagtailPageTestCase):
     """Tests for homepage functionality and rendering."""
 
     def setUp(self) -> None:
-        """Create a homepage instance for testing."""
+        """Create a homepage instance for testing.
+
+        El client de tests resuelve el host "testserver": el sitio tiene que
+        responder a ese host y ser el unico default. Con dos sites default,
+        get_site_for_hostname puede caer en el sitio inicial de Wagtail
+        (root = Welcome) y la home responde 404 sin que falle el render.
+        """
         root_page = Page.get_first_root_node()
-        Site.objects.create(hostname="testsite", root_page=root_page, is_default_site=True)
+        Site.objects.update(is_default_site=False)
+        Site.objects.create(
+            hostname="testserver",
+            port=80,
+            site_name="Test site",
+            root_page=root_page,
+            is_default_site=True,
+        )
         self.homepage = HomePage(title="Home", slug="test-home")
         root_page.add_child(instance=self.homepage)
         self.homepage.save_revision().publish()
