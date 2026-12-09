@@ -156,6 +156,11 @@ class StatsBlock(blocks.StructBlock):
     title_hi = blocks.CharBlock(
         required=False, default="experiencia.", help_text="Parte con gradiente"
     )
+    image = ImageChooserBlock(required=False, label="Imagen (4:5)")
+    image_alt = blocks.CharBlock(
+        required=False,
+        help_text="Describe la escena para lectores de pantalla. Obligatorio si subes imagen.",
+    )
     stats = blocks.ListBlock(StatBlock(), min_num=1)
 
     class Meta:
