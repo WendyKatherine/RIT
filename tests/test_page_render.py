@@ -16,8 +16,8 @@ from apps.home.models import (
     NosotrosPage,
     PoliticaPage,
     SeccionIndexPage,
-    SolucionPage,
     SolucionesIndexPage,
+    SolucionPage,
 )
 
 PAGES = [
