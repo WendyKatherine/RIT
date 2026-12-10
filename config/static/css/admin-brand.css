@@ -25,3 +25,26 @@
   width: auto;
   filter: brightness(0) invert(1);
 }
+
+/* Mapa de contenido del dashboard */
+.rit-content-map__root {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+.rit-content-map__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px 24px;
+}
+.rit-content-map__col {
+  border-left: 3px solid var(--w-color-primary, #0069b4);
+  padding-left: 12px;
+}
+.rit-content-map__section { font-weight: 600; }
+.rit-content-map ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.rit-content-map li { margin: 4px 0; font-size: 0.9em; }

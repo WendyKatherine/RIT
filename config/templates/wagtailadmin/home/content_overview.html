@@ -1,0 +1,25 @@
+{% load i18n wagtailadmin_tags %}
+{% panel id="content-overview" heading="Contenido del sitio" classname="w-panel--dashboard" %}
+  <p class="help-block">El árbol define las URLs. Este panel es un acceso directo para editar cada sección.</p>
+  {% if root_page %}
+    <a class="rit-content-map__root" href="{% url 'wagtailadmin_pages:edit' root_page.id %}">
+      {{ root_page.get_admin_display_title }}
+    </a>
+  {% endif %}
+  <div class="rit-content-map__grid">
+    {% for section in sections %}
+    <div class="rit-content-map__col">
+      <a class="rit-content-map__section" href="{% url 'wagtailadmin_pages:edit' section.page.id %}">
+        {{ section.page.get_admin_display_title }}
+      </a>
+      {% if section.children %}
+      <ul>
+        {% for child in section.children %}
+        <li><a href="{% url 'wagtailadmin_pages:edit' child.id %}">{{ child.get_admin_display_title }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+{% endpanel %}
