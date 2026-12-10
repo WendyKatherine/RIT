@@ -1,5 +1,5 @@
 from django.db import models
-from wagtail.admin.panels import FieldPanel, MultiFieldPanel
+from wagtail.admin.panels import FieldPanel, HelpPanel, MultiFieldPanel
 from wagtail.fields import RichTextField, StreamField
 from wagtail.models import Page
 from wagtail.snippets.models import register_snippet
@@ -56,7 +56,16 @@ class HomePage(Page):
     )
 
     # Lista declarativa de Wagtail (config, nunca se muta) — RUF012 es falso positivo aquí
-    content_panels = [*Page.content_panels, FieldPanel("body")]  # noqa: RUF012
+    content_panels = [  # noqa: RUF012
+        HelpPanel(
+            "<p><strong>La Home se edita por secciones.</strong> Cada bloque está "
+            "colapsado: abrí el que necesites. El orden del formulario es el orden "
+            "de la página.</p><p>Para el resto del sitio, usá el mapa de contenido "
+            "del inicio del admin.</p>"
+        ),
+        *Page.content_panels,
+        FieldPanel("body"),
+    ]
 
     max_count = 1
 
