@@ -8,10 +8,10 @@
 
 | Prioridad | Entradas |
 |---|---|
-| Alta | D-02 · D-03 · D-04 · D-06 · D-07 |
-| Media | D-08 · D-11 · D-14 |
+| Alta | D-04 · D-06 · D-07 |
+| Media | D-08 · D-11 |
 | Baja | D-09 · D-10 · D-12 · D-13 |
-| Pagadas | D-01 · D-05 |
+| Pagadas | D-01 · D-02 · D-03 · D-05 · D-14 |
 
 ## Registro
 
@@ -35,6 +35,7 @@
 - **Fix propuesto:** definir `DJANGO_SETTINGS_MODULE=config.settings.production` en el entorno del contenedor/proceso; en `wsgi.py`, quitar el default y fallar si no está definido. `manage.py` puede conservar `dev` para uso local.
 - **Prioridad:** alta.
 - **Trigger:** antes del primer deploy a staging o producción.
+- **Estado:** pagada (2026-12-09). `wsgi.py` exige `DJANGO_SETTINGS_MODULE` y falla con un mensaje claro; el Dockerfile de desarrollo fija `dev` explícito; el servicio de systemd ya corría con `production`, verificado leyendo `/proc/<pid>/environ`. Test: `tests/test_wsgi_settings.py`.
 
 ### D-03 — Faltan los settings de seguridad de producción
 
@@ -45,6 +46,7 @@
 - **Fix propuesto:** agregar los settings de seguridad y correr `manage.py check --deploy` en CI o como paso obligatorio del deploy.
 - **Prioridad:** alta.
 - **Trigger:** antes del primer deploy.
+- **Estado:** pagada (2026-12-09). `SECURE_PROXY_SSL_HEADER`, `SECURE_SSL_REDIRECT`, cookies `Secure`, HSTS de un año, `nosniff` y `Referrer-Policy`; `check --deploy --fail-level WARNING` en CI con `config/settings/ci_check.py`. Verificado en producción: 301 http→https, HSTS, `nosniff` y CSRF `Secure`. `includeSubDomains` y `preload` quedan apagados por decisión documentada.
 
 ### D-04 — El HTML se declara en español aunque la página sea inglesa
 
@@ -156,12 +158,13 @@
 - **Fix propuesto:** `make up` (levanta Postgres y espera el healthcheck), `make run` (runserver), `make setup` (sync + crea `.env` desde el ejemplo si falta + migra), `make down`, y hacer que `test` dependa de `up`. README con un solo bloque de arranque.
 - **Prioridad:** media (frena cada semana y en cada onboarding).
 - **Trigger:** próximo onboarding o la próxima vez que levantar el proyecto cueste más de 15 minutos.
+- **Estado:** pagada (2026-12-10). `make setup/up/down/run`; `migrate` y `test` dependen de `up`; `deploy-check` y `secret`; README con un bloque de arranque. El warning de `STATIC_ROOT` en desarrollo se silenció con `WHITENOISE_USE_FINDERS`.
 
 ## Top 3 para el próximo sprint
 
-1. **D-02 + D-03** antes de cualquier deploy: settings de producción y hardening.
-2. **D-01** antes del próximo onboarding: el archivo de ejemplo no configura lo que el código lee.
-3. **D-06** antes de publicar: hoy el sitio no captura leads.
+1. **G4**: backups de base y media, con prueba de restore (infra).
+2. **D-07**: un test de render por cada Page model.
+3. **D-06**: formulario de leads, cuando el cliente defina campos y proveedor.
 
 ## Deuda que no es deuda
 
