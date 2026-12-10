@@ -78,6 +78,8 @@ Para sumar a alguien sin darle control total:
 3. **No** dar acceso a Configuración, Usuarios ni Sitios.
 4. Crear el usuario y asignarlo al grupo.
 
+**Pendiente de entrega:** cuando el cliente envíe los correos, crear el grupo y asignar a cada persona.
+
 El superusuario queda para quien administra la infraestructura.
 
 ## 8. Problemas frecuentes

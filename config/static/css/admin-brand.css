@@ -48,3 +48,22 @@
   padding: 0;
 }
 .rit-content-map li { margin: 4px 0; font-size: 0.9em; }
+
+/* Login del admin */
+.rit-login-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  margin: 0 auto;
+}
+.rit-login-sub {
+  margin-top: 10px;
+  text-align: center;
+  opacity: 0.75;
+}
+.rit-login-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.8em;
+  opacity: 0.6;
+}
