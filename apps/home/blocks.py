@@ -114,6 +114,36 @@ class ServiceCardBlock(blocks.StructBlock):
     cta_href = blocks.CharBlock(required=False, default="/servicios/")
 
 
+class CertificationItemBlock(blocks.StructBlock):
+    name = blocks.CharBlock(help_text="Nombre de la certificación; se usa como alt.")
+    image_light = ImageChooserBlock(label="Imagen (tema claro)")
+    image_dark = ImageChooserBlock(
+        required=False,
+        label="Imagen (tema oscuro)",
+        help_text="Si falta, se usa la clara en los dos temas.",
+    )
+
+    class Meta:
+        icon = "image"
+        label = "Certificación"
+
+
+class CertificationsBlock(blocks.StructBlock):
+    badge = blocks.CharBlock(required=False, default="02 · Certificaciones")
+    title_pre = blocks.CharBlock(required=False, default="Certificaciones que")
+    title_hi = blocks.CharBlock(
+        required=False, default="respaldan", help_text="Parte con gradiente"
+    )
+    title_post = blocks.CharBlock(required=False, default="nuestro trabajo")
+    items = blocks.ListBlock(CertificationItemBlock(), min_num=1, max_num=8)
+
+    class Meta:
+        icon = "image"
+        label = "Certificaciones (02)"
+        template = "home/blocks/certifications.html"
+        collapsed = True
+
+
 class ServicesBlock(blocks.StructBlock):
     badge = blocks.CharBlock(required=False, default="03 · Servicios")
     title_pre = blocks.CharBlock(required=False, default="Soluciones que")
