@@ -3,6 +3,7 @@ from wagtail.admin.panels import FieldPanel, HelpPanel, MultiFieldPanel
 from wagtail.fields import RichTextField, StreamField
 from wagtail.models import Page
 from wagtail.snippets.models import register_snippet
+from wagtail.snippets.views.snippets import SnippetViewSet
 
 from apps.home.blocks import (
     AccordionBlock,
@@ -260,7 +261,6 @@ class PoliticaPage(Page):
         verbose_name = "Página de Política"
 
 
-@register_snippet
 class EventPopup(models.Model):
     """Popup de evento — se muestra una vez por sesión."""
 
@@ -294,7 +294,11 @@ class EventPopup(models.Model):
 
     panels = [  # noqa: RUF012
         FieldPanel("title"),
-        FieldPanel("is_active"),
+        FieldPanel(
+            "is_active",
+            heading="Activo",
+            help_text="Desmarcá para ocultar el popup sin borrarlo.",
+        ),
         FieldPanel("banner_1"),
         FieldPanel("banner_2"),
         FieldPanel("banner_3"),
@@ -303,3 +307,14 @@ class EventPopup(models.Model):
     class Meta:
         verbose_name = "Popup de evento"
         verbose_name_plural = "Popups de evento"
+
+
+class EventPopupViewSet(SnippetViewSet):
+    """Listado del popup con estado visible y filtro por activo."""
+
+    model = EventPopup
+    list_display = ("title", "is_active")
+    list_filter = ("is_active",)
+
+
+register_snippet(EventPopupViewSet)
