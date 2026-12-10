@@ -1,0 +1,32 @@
+{% load wagtailimages_tags %}
+<section class="section section--light section--clip" id="certificaciones">
+  <div class="container" style="text-align:center">
+    <span class="badge badge--bar rit-rv">{{ value.badge|default:"02 · Certificaciones" }}</span>
+    <h2 class="h-display h-display--lg h-display--navy rit-rv"
+        style="margin:20px auto 0;max-width:26ch">{{ value.title_pre|default:"Certificaciones que" }}
+      <span class="grad-text">{{ value.title_hi|default:"respaldan" }}</span>
+      {{ value.title_post|default:"nuestro trabajo" }}</h2>
+  </div>
+
+  <div class="certifications" style="margin-top:44px">
+    <div class="certifications-grid">
+      {% for item in value.items %}
+      <div class="cert-item">
+        {% if item.image_light %}
+          {% image item.image_light max-360x240 as light %}
+          {% if item.image_dark %}
+            {% image item.image_dark max-360x240 as dark %}
+            <img class="cert-img cert-img--light" src="{{ light.url }}" width="{{ light.width }}"
+                 height="{{ light.height }}" alt="{{ item.name }}" loading="lazy">
+            <img class="cert-img cert-img--dark" src="{{ dark.url }}" width="{{ dark.width }}"
+                 height="{{ dark.height }}" alt="" aria-hidden="true" loading="lazy">
+          {% else %}
+            <img class="cert-img cert-img--light" src="{{ light.url }}" width="{{ light.width }}"
+                 height="{{ light.height }}" alt="{{ item.name }}" loading="lazy">
+          {% endif %}
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
