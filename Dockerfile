@@ -44,6 +44,7 @@ COPY --from=builder /app/ /app/
 
 EXPOSE 8000
 
-# Migra al arrancar y sirve con gunicorn (settings por defecto: dev; DATABASE_URL
-# debe venir del entorno — compose/CI/producción la inyectan)
-CMD ["sh", "-c", "python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:8000"]
+# Imagen de desarrollo: settings dev explicitos. Produccion corre con systemd y
+# DJANGO_SETTINGS_MODULE=config.settings.production, no con esta imagen.
+# DATABASE_URL debe venir del entorno (compose/CI).
+CMD ["sh", "-c", "export DJANGO_SETTINGS_MODULE=config.settings.dev && python manage.py migrate --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:8000"]
