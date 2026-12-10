@@ -28,31 +28,17 @@ El front es server-side: templates de Django, CSS con design tokens y **JavaScri
 ## Puesta en marcha (local)
 
 ```bash
-# 1. Clonar e instalar dependencias
 git clone https://github.com/WendyKatherine/RIT.git
 cd rit-website
-uv sync
 
-# 2. Configurar el entorno
-cp .env.example .env
-# Edita .env con los nombres que leen los settings (ver "Variables de entorno"):
-#   DJANGO_SECRET_KEY=<una clave real>
-#   DATABASE_URL=postgres://rit:rit@localhost:5433/rit_website
-#   DJANGO_DEBUG=True
-uv run python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
-
-# 3. Levantar Postgres (host 5433)
-docker compose up -d postgres
-
-# 4. Migrar (las migraciones de seed cargan el contenido del mockup)
-uv run python manage.py migrate
-
-# 5. Crear el superusuario del admin
-uv run python manage.py createsuperuser
-
-# 6. Arrancar
-uv run python manage.py runserver
+make setup     # uv sync + .env desde .env.example + Postgres + migraciones
+make secret    # opcional: genera una SECRET_KEY para pegar en .env
+make run       # servidor de desarrollo con autoreload
 ```
+
+`make setup` copia `.env.example` solo si no existe `.env`, y espera el
+healthcheck de Postgres antes de migrar. Si ya tenés el proyecto, `make run`
+levanta la base si hace falta.
 
 - Sitio: <http://localhost:8000/es/>
 - Admin de Wagtail: <http://localhost:8000/admin/>
@@ -63,14 +49,17 @@ uv run python manage.py runserver
 
 | Comando | Qué hace |
 |---|---|
-| `make check` | ruff + formato + mypy + pytest (lo mismo que corre en CI) |
+| `make setup` | Primera vez: dependencias, `.env`, Postgres y migraciones |
+| `make up` | Levanta Postgres y espera el healthcheck |
+| `make down` | Detiene Postgres; los datos quedan en el volumen |
+| `make run` | Servidor de desarrollo (levanta la base) |
+| `make test` | Pytest (levanta la base) |
+| `make migrate` | Migraciones (levanta la base) |
+| `make check` | ruff + formato + mypy + pytest (lo mismo que CI) |
+| `make deploy-check` | `check --deploy` con settings de producción y el `.env` |
+| `make secret` | Genera una `SECRET_KEY` |
 | `make fix` | Auto-corrige lint y formato |
-| `make test` | Solo pytest (requiere Postgres arriba) |
 | `make mypy` | Solo tipos |
-| `make migrate` | `uv run python manage.py migrate` |
-| `docker compose up -d postgres` | Levanta solo la base de datos local |
-
-No existe un target `make up`. Para el sitio completo en Docker está el servicio `web` de `compose.yaml`, pero el flujo de desarrollo documentado usa `runserver`.
 
 ## Estructura del repo
 
