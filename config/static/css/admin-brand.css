@@ -5,9 +5,10 @@
    Azul de marca #0069b4 = hsl(205 100% 35.3%)
    Rojo de marca #e30613 = hsl(356.4 94.8% 45.7%)
    ============================================================ */
-:root,
-[data-theme="light"],
-[data-theme="dark"] {
+/* Wagtail 7.4 resuelve el tema con .w-theme-system (media query) o
+   .w-theme-dark (forzado) y solo remapea superficies semanticas; las
+   triadas de marca se mantienen en ambos temas. Por eso van en :root. */
+:root {
   --w-color-primary-hue: 205;
   --w-color-primary-saturation: 100%;
   --w-color-primary-lightness: 35.3%;
@@ -66,4 +67,15 @@
   text-align: center;
   font-size: 0.8em;
   opacity: 0.6;
+}
+
+/* Login en oscuro: el logo a color no se lee sobre superficie oscura.
+   Mismo criterio que en el header del sitio: silueta blanca. */
+.w-theme-dark .rit-login-logo {
+  filter: brightness(0) invert(1);
+}
+@media (prefers-color-scheme: dark) {
+  .w-theme-system .rit-login-logo {
+    filter: brightness(0) invert(1);
+  }
 }
