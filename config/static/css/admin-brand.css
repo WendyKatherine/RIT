@@ -5,9 +5,10 @@
    Azul de marca #0069b4 = hsl(205 100% 35.3%)
    Rojo de marca #e30613 = hsl(356.4 94.8% 45.7%)
    ============================================================ */
-:root,
-[data-theme="light"],
-[data-theme="dark"] {
+/* Wagtail 7.4 resuelve el tema con .w-theme-system (media query) o
+   .w-theme-dark (forzado) y solo remapea superficies semanticas; las
+   triadas de marca se mantienen en ambos temas. Por eso van en :root. */
+:root {
   --w-color-primary-hue: 205;
   --w-color-primary-saturation: 100%;
   --w-color-primary-lightness: 35.3%;
@@ -24,4 +25,57 @@
   height: 26px;
   width: auto;
   filter: brightness(0) invert(1);
+}
+
+/* Mapa de contenido del dashboard */
+.rit-content-map__root {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+.rit-content-map__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px 24px;
+}
+.rit-content-map__col {
+  border-left: 3px solid var(--w-color-primary, #0069b4);
+  padding-left: 12px;
+}
+.rit-content-map__section { font-weight: 600; }
+.rit-content-map ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.rit-content-map li { margin: 4px 0; font-size: 0.9em; }
+
+/* Login del admin */
+.rit-login-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  margin: 0 auto;
+}
+.rit-login-sub {
+  margin-top: 10px;
+  text-align: center;
+  opacity: 0.75;
+}
+.rit-login-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.8em;
+  opacity: 0.6;
+}
+
+/* Login en oscuro: el logo a color no se lee sobre superficie oscura.
+   Mismo criterio que en el header del sitio: silueta blanca. */
+.w-theme-dark .rit-login-logo {
+  filter: brightness(0) invert(1);
+}
+@media (prefers-color-scheme: dark) {
+  .w-theme-system .rit-login-logo {
+    filter: brightness(0) invert(1);
+  }
 }

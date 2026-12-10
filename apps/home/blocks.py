@@ -40,6 +40,7 @@ class HeroBlock(blocks.StructBlock):
     )
 
     class Meta:
+        collapsed = True
         icon = "placeholder"
         label = "Hero (carrusel)"
         template = "home/blocks/hero.html"
@@ -72,6 +73,7 @@ class MarqueeBlock(blocks.StructBlock):
     items = blocks.ListBlock(BrandItemBlock(), help_text="Marcas del marquee")
 
     class Meta:
+        collapsed = True
         icon = "placeholder"
         label = "Marquee de tecnologías"
         template = "home/blocks/marquee.html"
@@ -96,6 +98,7 @@ class NosotrosBlock(blocks.StructBlock):
     title_post = blocks.CharBlock(required=False, default="de tu negocio")
 
     class Meta:
+        collapsed = True
         icon = "placeholder"
         label = "Nosotros (01)"
         template = "home/blocks/nosotros.html"
@@ -124,6 +127,7 @@ class ServicesBlock(blocks.StructBlock):
     )
 
     class Meta:
+        collapsed = True
         icon = "placeholder"
         label = "Servicios (02)"
         template = "home/blocks/services.html"
@@ -138,6 +142,7 @@ class PartnersBlock(blocks.StructBlock):
     row_b = blocks.ListBlock(BrandItemBlock())
 
     class Meta:
+        collapsed = True
         icon = "placeholder"
         label = "Aliados (03)"
         template = "home/blocks/partners.html"
@@ -164,6 +169,7 @@ class StatsBlock(blocks.StructBlock):
     stats = blocks.ListBlock(StatBlock(), min_num=1)
 
     class Meta:
+        collapsed = True
         icon = "placeholder"
         label = "Resultados (04)"
         template = "home/blocks/stats.html"
@@ -187,6 +193,7 @@ class CasesBlock(blocks.StructBlock):
     cases = blocks.ListBlock(CaseBlock(), min_num=1)
 
     class Meta:
+        collapsed = True
         icon = "placeholder"
         label = "Casos de éxito (05)"
         template = "home/blocks/cases.html"
@@ -208,6 +215,7 @@ class ContactBlock(blocks.StructBlock):
     rows = blocks.ListBlock(ContactRowBlock(), help_text="Datos de contacto")
 
     class Meta:
+        collapsed = True
         icon = "placeholder"
         label = "Contacto (06)"
         template = "home/blocks/contact.html"

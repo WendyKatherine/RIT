@@ -78,6 +78,8 @@ Para sumar a alguien sin darle control total:
 3. **No** dar acceso a Configuración, Usuarios ni Sitios.
 4. Crear el usuario y asignarlo al grupo.
 
+**Pendiente de entrega:** cuando el cliente envíe los correos, crear el grupo y asignar a cada persona.
+
 El superusuario queda para quien administra la infraestructura.
 
 ## 8. Problemas frecuentes
@@ -96,5 +98,6 @@ El superusuario queda para quien administra la infraestructura.
 - **Sitios** (hostname y página raíz): un cambio mal hecho tumba el sitio.
 - **Usuarios y grupos**: salvo para sumar editores, con el criterio de la sección 7.
 - **Código, despliegues y servidores**: fuera del CMS.
+- **Sitios y Workflows** no aparecen en Configuración: los administra el equipo técnico. Si necesitás un cambio ahí, pedilo.
 
 Si algo de esto necesita un cambio, se pide a quien mantiene el proyecto.
