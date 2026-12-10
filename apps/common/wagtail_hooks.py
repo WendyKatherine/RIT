@@ -73,6 +73,11 @@ def reorder_main_menu(request: HttpRequest, menu_items: list) -> None:
             )
             break
 
+    # Reports es herramienta de desarrollo (paginas bloqueadas, envejecidas,
+    # uso por tipo, historial). El cliente no la usa; se puede reactivar
+    # quitando este filtro.
+    menu_items[:] = [item for item in menu_items if item.name != "reports"]
+
     menu_items.sort(
         key=lambda item: (
             MAIN_MENU_ORDER.index(item.name)
@@ -80,6 +85,18 @@ def reorder_main_menu(request: HttpRequest, menu_items: list) -> None:
             else len(MAIN_MENU_ORDER)
         )
     )
+
+
+# Items de Configuracion que el cliente no necesita y que ademas son riesgosos:
+# Sites puede tumbar el sitio y Workflows no se usa. Usuarios, Grupos,
+# Redirecciones, Locales y los Site settings siguen visibles.
+HIDDEN_SETTINGS = {"sites", "workflows", "workflow-tasks"}
+
+
+@hooks.register("construct_settings_menu")
+def hide_settings_items(request: HttpRequest, menu_items: list) -> None:
+    """Deja Configuracion con lo que el cliente si usa."""
+    menu_items[:] = [item for item in menu_items if item.name not in HIDDEN_SETTINGS]
 
 
 class ContentOverviewPanel(Component):
