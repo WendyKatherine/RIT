@@ -144,6 +144,36 @@ class CertificationsBlock(blocks.StructBlock):
         collapsed = True
 
 
+class ShowcaseBlock(blocks.StructBlock):
+    """Sección de landing: texto a un lado, imagen al otro."""
+
+    badge = blocks.CharBlock(required=False, label="Etiqueta superior")
+    title_pre = blocks.CharBlock(label="Título (parte normal)")
+    title_hi = blocks.CharBlock(required=False, label="Título (parte resaltada con gradiente)")
+    body = blocks.TextBlock(required=False, label="Párrafo")
+    bullets = blocks.ListBlock(
+        blocks.CharBlock(label="Punto"), required=False, label="Lista de puntos"
+    )
+    cta_label = blocks.CharBlock(required=False, label="Texto del botón")
+    cta_href = blocks.CharBlock(required=False, default="/contacto/", label="Enlace del botón")
+    image_light = ImageChooserBlock(label="Imagen (tema claro)")
+    image_dark = ImageChooserBlock(
+        required=False,
+        label="Imagen (tema oscuro)",
+        help_text="Si falta, se usa la clara en los dos temas.",
+    )
+    image_side = blocks.ChoiceBlock(
+        choices=[("right", "Derecha"), ("left", "Izquierda")],
+        default="right",
+        label="Lado de la imagen",
+    )
+
+    class Meta:
+        icon = "image"
+        label = "Texto e imagen"
+        template = "home/blocks/showcase.html"
+
+
 class ServicesBlock(blocks.StructBlock):
     badge = blocks.CharBlock(required=False, default="03 · Servicios")
     title_pre = blocks.CharBlock(required=False, default="Soluciones que")
@@ -263,6 +293,11 @@ class PageHeroBlock(blocks.StructBlock):
     lead = blocks.TextBlock(required=False)
     cta_label = blocks.CharBlock(required=False)
     cta_href = blocks.CharBlock(required=False, default="/contacto/")
+    image = ImageChooserBlock(
+        required=False,
+        label="Foto de fondo",
+        help_text="Opcional. Se oscurece con un velo para que el texto siga legible.",
+    )
 
     class Meta:
         icon = "doc-full"

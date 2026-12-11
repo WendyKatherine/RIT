@@ -1,4 +1,10 @@
-<section class="hero hero--interior">
+{% load wagtailimages_tags %}
+<section class="hero hero--interior{% if value.image %} hero--photo{% endif %}">
+  {% if value.image %}
+    {% image value.image fill-1600x900 as hero_photo %}
+    <div class="hero-photo" aria-hidden="true" style="background-image:url('{{ hero_photo.url }}')"></div>
+    <div class="hero-photo-veil" aria-hidden="true"></div>
+  {% endif %}
   <div class="hero-bg-glow" aria-hidden="true"></div>
   <div class="hero-scrim" aria-hidden="true"></div>
   <div class="hero-interior">

@@ -232,3 +232,12 @@ ul, ol { list-style: none; }
 
 /* El atributo hidden debe ganar a cualquier display de componente */
 [hidden] { display: none !important; }
+
+/* Imagen con variante por tema: la oscura solo aparece en modo oscuro */
+.theme-img--dark { display: none; }
+[data-theme="dark"] .theme-img--light { display: none; }
+[data-theme="dark"] .theme-img--dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  [data-theme="system"] .theme-img--light { display: none; }
+  [data-theme="system"] .theme-img--dark { display: block; }
+}
