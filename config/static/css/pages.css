@@ -998,3 +998,70 @@
   .prose--legal h2 { font-size: 20px; margin-top: 32px; }
   .prose--legal p, .prose--legal li { font-size: 16px; }
 }
+
+/* Hero interior con foto: velo lateral para conservar contraste AA */
+.hero--photo .hero-photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+.hero--photo .hero-photo-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 27, 58, 0.95) 0%,
+    rgba(0, 27, 58, 0.9) 38%,
+    rgba(0, 27, 58, 0.62) 72%,
+    rgba(0, 27, 58, 0.45) 100%
+  );
+}
+
+/* Texto e imagen (landing de soluciones) */
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 56px;
+  align-items: center;
+}
+.showcase--reverse .showcase-media { order: -1; }
+.showcase-copy .h-display { margin-top: 18px; }
+.showcase-copy .lead { margin-top: 18px; }
+.showcase-copy .btn { margin-top: 28px; }
+.showcase-list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.showcase-list li {
+  position: relative;
+  padding-left: 26px;
+  color: var(--fg-muted);
+  line-height: 1.6;
+}
+.showcase-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.showcase-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--r-16);
+}
+@media (max-width: 768px) {
+  .hero--photo .hero-photo-veil {
+    background: linear-gradient(180deg, rgba(0, 27, 58, 0.94) 0%, rgba(0, 27, 58, 0.82) 100%);
+  }
+  .showcase--reverse .showcase-media { order: 0; }
+  .showcase-grid { gap: 32px; }
+}

@@ -1,0 +1,24 @@
+{% load wagtailimages_tags %}
+<section class="section section--light showcase{% if value.image_side == "left" %} showcase--reverse{% endif %}">
+  <div class="container showcase-grid">
+    <div class="showcase-copy">
+      {% if value.badge %}<span class="badge badge--bar">{{ value.badge }}</span>{% endif %}
+      <h2 class="h-display h-display--lg h-display--navy">{{ value.title_pre }}{% if value.title_hi %} <span class="grad-text">{{ value.title_hi }}</span>{% endif %}</h2>
+      {% if value.body %}<p class="lead">{{ value.body }}</p>{% endif %}
+      {% if value.bullets %}
+      <ul class="showcase-list">
+        {% for punto in value.bullets %}<li>{{ punto }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      {% if value.cta_label %}<a class="btn" href="{{ value.cta_href }}">{{ value.cta_label }}</a>{% endif %}
+    </div>
+    <div class="showcase-media">
+      {% image value.image_light width-900 as img_light %}
+      <img class="theme-img theme-img--light" src="{{ img_light.url }}" alt="{{ img_light.alt }}" width="{{ img_light.width }}" height="{{ img_light.height }}" loading="lazy" decoding="async">
+      {% if value.image_dark %}
+        {% image value.image_dark width-900 as img_dark %}
+        <img class="theme-img theme-img--dark" src="{{ img_dark.url }}" alt="{{ img_dark.alt }}" width="{{ img_dark.width }}" height="{{ img_dark.height }}" loading="lazy" decoding="async">
+      {% endif %}
+    </div>
+  </div>
+</section>
