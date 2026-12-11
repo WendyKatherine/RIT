@@ -130,6 +130,91 @@ Sin JS, el hero muestra el primer slide, los carruseles quedan como scroll horiz
 - **Bloques con template explícito**: cada bloque declara su template en `Meta`; la auto-detección de Wagtail no resuelve con el paquete anidado `apps/`.
 - **Chrome global**: header y footer en `config/templates/partials/`; el popup de evento se expone por context processor y se incluye en `base.html`.
 
+### Mapa de dependencias
+
+Cómo se conectan las piezas que ya existen. Se genera desde el grafo de imports
+(gitdiagram) y se mantiene como texto: si cambia una dependencia, cambia el diff.
+
+```mermaid
+flowchart TD
+
+subgraph group_content_pages["CMS content and pages"]
+  node_home_page_models["Eight page models<br/>[models.py]"]
+  node_home_stream_blocks["StreamField content blocks<br/>[blocks.py]"]
+  node_site_settings_models["Site and footer settings<br/>[models.py]"]
+end
+
+subgraph group_global_site["Global chrome, SEO and theme"]
+  node_global_context["Global context processors"]
+  node_site_navigation["Navigation and footer builder<br/>[navigation.py]"]
+  node_seo_core["SEO schema builders<br/>[seo.py]"]
+  node_seo_template_tag["JSON-LD template tag<br/>[seo.py]"]
+  node_theme_logic["Theme cookie logic<br/>[theme.py]"]
+  node_common_views["Robots and theme views<br/>[views.py]"]
+end
+
+subgraph group_routing_search["Routing and search"]
+  node_url_routing["URL and i18n routing<br/>[urls.py]"]
+  node_search_view["Site search view<br/>[views.py]"]
+end
+
+subgraph group_frontend_runtime["Frontend enhancements"]
+  node_vanilla_js["Vanilla JS interactions"]
+  node_gsap_loader["GSAP scroll animations<br/>[gsap-loader.js]"]
+end
+
+subgraph group_platform_config["Platform configuration"]
+  node_base_settings["Base Django settings<br/>[base.py]"]
+  node_production_settings["Production hardening settings<br/>[production.py]"]
+  node_seo_middleware["SEO headers middleware<br/>[middleware.py]"]
+  node_custom_user["Custom user model<br/>[models.py]"]
+end
+
+node_site_visitor(("Site visitor"))
+node_content_editor(("Content editor"))
+node_wagtail_admin["Wagtail admin"]
+node_postgres_db[("PostgreSQL database")]
+
+node_site_visitor -->|"requests localized pages"| node_url_routing
+node_url_routing -->|"routes search requests"| node_search_view
+node_url_routing -->|"routes robots and theme"| node_common_views
+node_url_routing -.->|"serves Wagtail pages"| node_home_page_models
+node_content_editor -->|"edits content"| node_wagtail_admin
+node_wagtail_admin -->|"manages pages and blocks"| node_home_page_models
+node_wagtail_admin -.->|"edits global settings"| node_site_settings_models
+node_home_page_models -->|"composes StreamField body"| node_home_stream_blocks
+node_home_page_models -.->|"stores page content"| node_postgres_db
+node_global_context -->|"builds menu and footer"| node_site_navigation
+node_global_context -->|"derives theme state"| node_theme_logic
+node_global_context -->|"reads active event popup"| node_home_page_models
+node_site_navigation -->|"reads live page tree"| node_postgres_db
+node_seo_template_tag -->|"calls schema builders"| node_seo_core
+node_common_views -->|"uses theme helpers"| node_theme_logic
+node_search_view -->|"searches live pages"| node_postgres_db
+node_production_settings -->|"inherits base settings"| node_base_settings
+node_base_settings -->|"registers context processors"| node_global_context
+node_base_settings -->|"registers middleware"| node_seo_middleware
+node_base_settings -->|"sets AUTH_USER_MODEL"| node_custom_user
+node_gsap_loader -.->|"loads scroll animation libraries"| node_vanilla_js
+node_site_visitor -.->|"interacts with enhancements"| node_vanilla_js
+
+classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
+classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+class node_home_page_models,node_home_stream_blocks,node_site_settings_models toneBlue
+class node_global_context,node_site_navigation,node_seo_core,node_seo_template_tag,node_theme_logic,node_common_views,node_postgres_db toneAmber
+class node_url_routing,node_search_view toneMint
+class node_vanilla_js,node_gsap_loader toneRose
+class node_base_settings,node_production_settings,node_seo_middleware,node_custom_user,node_site_visitor,node_content_editor,node_wagtail_admin toneIndigo
+```
+
+Los nodos con `[archivo.py]` son el punto de entrada real; los que no lo tienen
+son capas de `config/` o `apps/common/` sin archivo único.
+
 ### Contenido editable (para el cliente)
 
 1. Entrar a `/admin/` → **Páginas**.
