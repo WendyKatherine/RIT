@@ -1,6 +1,6 @@
 # TECH-DEBT — RIT Website
 
-> Registro vivo. Última revisión: **2026-11-05**.
+> Registro vivo. Última revisión: **2026-12-11**.
 > Prioridad: **alta** = bloquea trabajo o implica riesgo de seguridad/datos; **media** = frena cada semana; **baja** = cosmético o higiene.
 > Una entrada sin costo concreto no es deuda: no entra.
 
@@ -8,10 +8,10 @@
 
 | Prioridad | Entradas |
 |---|---|
-| Alta | D-04 · D-06 · D-07 |
+| Alta | D-04 · D-06 |
 | Media | D-08 · D-11 |
 | Baja | D-09 · D-10 · D-12 · D-13 |
-| Pagadas | D-01 · D-02 · D-03 · D-05 · D-14 |
+| Pagadas | D-01 · D-02 · D-03 · D-05 · D-07 · D-14 |
 
 ## Registro
 
@@ -88,6 +88,7 @@
 - **Fix propuesto:** `test.py` con `DEBUG=False`, hosts de test y hashers rápidos; test parametrizado que renderice una instancia de cada Page model; tests de bloques con contenido mínimo; cobertura con umbral inicial bajo que suba por sprint.
 - **Prioridad:** alta.
 - **Trigger:** próxima modificación de bloques, template o página.
+- **Estado:** pagada (2026-12-11). `config/settings/test.py` con `DEBUG=False`, `ALLOWED_HOSTS` fijos, `MD5PasswordHasher` y `MEDIA_ROOT` temporal; `pyproject.toml` apunta pytest ahí. `tests/test_test_settings.py` (5 guardas) impide volver a `config.settings.dev`. `tests/test_blocks_render.py` renderiza los 13 bloques de `SolucionPage` (payload muestreado de `child_blocks`). Suite: 68 tests en verde.
 
 ### D-08 — `blocks.py` monolítico
 

@@ -144,7 +144,7 @@ Sin JS, el hero muestra el primer slide, los carruseles quedan como scroll horiz
 2. Crear su template en `apps/home/templates/home/` y, si lleva secciones nuevas, el bloque en `apps/home/blocks.py`.
 3. `uv run python manage.py makemigrations` + `uv run python manage.py migrate`.
 4. Crear la página desde el admin.
-5. Si debe aparecer en el menú, agregarla a `NAV` en `config/context_processors.py`: **el menú todavía no se genera desde el árbol de Wagtail**.
+5. Si debe aparecer en el menú, marcala con **Mostrar en menú** (`show_in_menus`) en la pestaña *Publicación*. El menú y el footer salen del árbol (`apps/common/navigation.py`): el orden es el del árbol, no hay lista hardcodeada.
 
 ## Estado del proyecto
 
@@ -155,11 +155,12 @@ Sin JS, el hero muestra el primer slide, los carruseles quedan como scroll horiz
 - ✅ i18n es/en · redirects 301 · user custom · CI configurado · tooling de calidad
 - ✅ SEO por entorno: `robots.txt` dinámico, sitemap, canonical, Open Graph y JSON-LD
 - ✅ Popup de evento global (una vez por sesión, `?popup=1` para diseñar)
-- 🔜 Menú dinámico desde el árbol de páginas de Wagtail (hoy `NAV` está hardcodeado)
-- 🔜 Formulario de contacto funcional y newsletter: hoy son maqueta; `/newsletter` no existe como ruta
+- ✅ Menú y footer desde el árbol de páginas (`show_in_menus` + orden del árbol; D-05)
+- ✅ Suite de tests sobre settings dedicados: 68 tests, cada Page model y cada bloque de Solución renderizado (D-07)
+- 🔜 Formulario de contacto funcional y newsletter: hoy son maqueta; el formulario del footer apunta a `/newsletter`, que no existe como ruta
 - 🔜 Deploy: Docker + gunicorn + Postgres en VPS; media en Cloudflare R2 (decisión en curso)
 - 🔜 Fase 1: partir `blocks.py` por dominio; fase 2: mover `EventPopup` a `common`
-- 🔜 Limpieza de estáticos huérfanos (`welcome_page.css`, `config.css`, `config.js`, `hero-ascii.js`)
+- 🔜 Limpieza de estáticos huérfanos (`config.css`, `config.js`, `hero-ascii.js`; `welcome_page.css` ya no existe)
 
 ## Variables de entorno
 
@@ -193,6 +194,8 @@ make mypy    # solo tipos
 | `makemigrations --check` (CI) | Que ningún modelo se quede sin migración |
 
 Los tests corren contra una test DB en tu Postgres local: `docker compose ps` debe mostrar el contenedor `healthy`.
+
+La suite corre con `config.settings.test` (`DEBUG=False`, `ALLOWED_HOSTS` fijos, hasher rápido y `MEDIA_ROOT` temporal), no con los settings de desarrollo. `tests/test_test_settings.py` falla si alguien vuelve a apuntar pytest a `dev`.
 
 ## CI (GitHub Actions)
 
