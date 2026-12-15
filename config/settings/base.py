@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "apps.home",
     "apps.search",
     "apps.common",
+    "apps.leads",
     "wagtail.contrib.forms",
     "wagtail.contrib.redirects",
     "wagtail.contrib.sitemaps",
@@ -138,6 +139,21 @@ SITE_URL = env("SITE_URL", default="http://localhost:8000")
 # Vacios por defecto: local y staging no envian datos (ademas del gate SEO_INDEXABLE).
 GTM_ID = env("GTM_ID", default="")
 GA4_MEASUREMENT_ID = env("GA4_MEASUREMENT_ID", default="")
+
+# --- Leads / formulario de contacto ---
+LEADS_NOTIFY_EMAIL = env("LEADS_NOTIFY_EMAIL", default="ritenterprise.sas@gmail.com")
+LEADS_DEFAULT_OWNER_EMAIL = env("LEADS_DEFAULT_OWNER_EMAIL", default="ritenterprise.sas@gmail.com")
+TURNSTILE_SITE_KEY = env("TURNSTILE_SITE_KEY", default="")
+TURNSTILE_SECRET_KEY = env("TURNSTILE_SECRET_KEY", default="")
+
+# --- Correo saliente (notificacion de leads) ---
+EMAIL_BACKEND = env("EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend")
+EMAIL_HOST = env("EMAIL_HOST", default="")
+EMAIL_PORT = env.int("EMAIL_PORT", default=587)
+EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
+EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
+EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=True)
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="no-reply@ritenterprise.com.co")
 
 
 # Password validation

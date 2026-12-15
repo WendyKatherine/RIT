@@ -51,5 +51,6 @@ urlpatterns += [
 # idioma por defecto (es).
 urlpatterns = urlpatterns + i18n_patterns(
     path("search/", search_views.search, name="search"),
+    path("", include("apps.leads.urls")),
     path("", include(wagtail_urls)),
 )

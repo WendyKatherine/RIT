@@ -1,34 +1,80 @@
+{% load leadform %}
 <section class="section section--light">
   <div class="container">
     <span class="badge badge--bar">{{ value.badge }}</span>
     <h2 class="h-display h-display--lg h-display--navy" style="margin-top:20px;max-width:24ch">{{ value.title }}</h2>
 
-    {# Maqueta del formulario: los campos y el envío los cablea el back (Wendy) #}
-    <div class="form-card" style="margin-top:48px">
-      <label class="field--half"><span>Nombre *</span><input type="text" name="nombre" placeholder="Tu nombre"></label>
-      <label class="field--half"><span>Empresa *</span><input type="text" name="empresa" placeholder="Tu empresa"></label>
-      <label class="field--half"><span>Email *</span><input type="email" name="email" placeholder="tu@empresa.com"></label>
-      <label class="field--half"><span>Teléfono</span><input type="tel" name="telefono" placeholder="+57 ..."></label>
-      <label class="field"><span>Servicio de interés *</span>
-        <select name="servicio">
-          <option>Multicloud e Infraestructura</option>
-          <option>Ciberseguridad</option>
-          <option>Comunicaciones Avanzadas</option>
-          <option>Espacios de Trabajo Inteligentes</option>
-          <option>Digitalización de Procesos</option>
-          <option>Productos Dell</option>
-          <option>Consultoría</option>
-          <option>Otro</option>
+    {% if messages %}
+      <div class="form-messages" role="status" aria-live="polite" style="margin-top:24px">
+        {% for m in messages %}
+          <p class="form-message form-message--{{ m.tags }}" style="margin:8px 0;font-weight:700">{{ m }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form class="form-card" method="post" action="{% url 'lead_submit' %}" style="margin-top:48px">
+      {% csrf_token %}
+      <input type="hidden" name="form_ts" value="{% lead_form_ts %}">
+      <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+        <label>No completar <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <label class="field--half"><span>Nombre *</span><input type="text" name="nombre" required maxlength="120" placeholder="Tu nombre" autocomplete="name"></label>
+      <label class="field--half"><span>Empresa *</span><input type="text" name="empresa" required maxlength="150" placeholder="Tu empresa" autocomplete="organization"></label>
+      <label class="field--half"><span>Email *</span><input type="email" name="email" required maxlength="254" placeholder="tu@empresa.com" autocomplete="email"></label>
+      <label class="field--half"><span>Tel&eacute;fono *</span><input type="tel" name="telefono" required maxlength="40" placeholder="+57 ..." autocomplete="tel"></label>
+      <label class="field"><span>Servicio de inter&eacute;s *</span>
+        <select name="servicio" required>
+          <option value="Multicloud e Infraestructura">Multicloud e Infraestructura</option>
+          <option value="Ciberseguridad">Ciberseguridad</option>
+          <option value="Comunicaciones Avanzadas">Comunicaciones Avanzadas</option>
+          <option value="Espacios de Trabajo Inteligentes">Espacios de Trabajo Inteligentes</option>
+          <option value="Digitalizacion de Procesos">Digitalizaci&oacute;n de Procesos</option>
+          <option value="Productos Dell">Productos Dell</option>
+          <option value="Consultoria">Consultor&iacute;a</option>
+          <option value="Otro">Otro</option>
         </select>
       </label>
-      <label class="field"><span>Mensaje</span><textarea name="mensaje" rows="5" placeholder="Cuéntanos tu reto..."></textarea></label>
-      {% if value.note %}
+      <label class="field"><span>Mensaje *</span><textarea name="mensaje" rows="5" required maxlength="2000" placeholder="Cu&eacute;ntanos tu reto..."></textarea></label>
       <label class="field" style="display:flex;gap:10px;align-items:flex-start">
-        <input type="checkbox" name="habeas" style="width:auto;margin-top:2px">
-        <span style="text-transform:none;letter-spacing:0;font-size:13px;line-height:1.5;color:rgba(255,255,255,0.7)">{{ value.note }} <a href="{{ value.privacy_href }}">Política de Tratamiento de Datos</a>.</span>
+        <input type="checkbox" name="consent" required style="width:auto;margin-top:2px">
+        <span style="text-transform:none;letter-spacing:0;font-size:13px;line-height:1.5;color:rgba(255,255,255,0.7)">{% if value.note %}{{ value.note }} {% else %}Autorizo el tratamiento de mis datos personales conforme a la {% endif %}<a href="{{ value.privacy_href|default:'/politicas/tratamiento-datos/' }}">Pol&iacute;tica de Tratamiento de Datos</a>.</span>
       </label>
+      {% turnstile_site_key as turnstile_key %}
+      {% if turnstile_key %}
+      <div class="field"><div class="cf-turnstile" data-sitekey="{{ turnstile_key }}"></div></div>
       {% endif %}
-      <div class="field"><button class="btn" type="button">{{ value.submit_label|default:"Enviar mensaje" }}</button></div>
-    </div>
+      <div class="field"><button class="btn" type="submit">{{ value.submit_label|default:"Enviar mensaje" }}</button></div>
+    </form>
   </div>
 </section>
+
+<script>
+(function () {
+  var form = document.querySelector('form[action$="/enviar/"]');
+  if (form) {
+    var q = new URLSearchParams(location.search);
+    ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid"].forEach(function (k) {
+      if (q.get(k)) {
+        var i = document.createElement("input");
+        i.type = "hidden"; i.name = k; i.value = q.get(k);
+        form.appendChild(i);
+      }
+    });
+    var r = document.createElement("input");
+    r.type = "hidden"; r.name = "referrer"; r.value = document.referrer || "";
+    form.appendChild(r);
+    var l = document.createElement("input");
+    l.type = "hidden"; l.name = "landing_path"; l.value = location.pathname;
+    form.appendChild(l);
+  }
+  {% if request.GET.ok %}
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: "generate_lead" });
+  if (typeof window.gtag === "function") { window.gtag("event", "generate_lead"); }
+  {% endif %}
+})();
+</script>
+{% if turnstile_key %}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+{% endif %}
