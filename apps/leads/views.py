@@ -1,15 +1,21 @@
-"""Vista POST del formulario de contacto."""
+"""Vista POST del formulario de contacto.
+
+Sirve a los dos formularios (inicio y pagina de contacto): ambos envian `next`
+(la pagina donde estaba el formulario) y `anchor` (para volver al bloque).
+"""
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from django.conf import settings
 from django.contrib import messages
 from django.db import transaction
-from django.http import HttpRequest, HttpResponse
+from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import redirect
 from django.urls import reverse
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from apps.leads.antispam import client_ip_hash, rate_limited, time_trap_ok, turnstile_ok
@@ -25,6 +31,33 @@ def _contact_url() -> str:
     return reverse("lead_submit").replace("enviar/", "")
 
 
+def _clean_anchor(value: str) -> str:
+    return re.sub(r"[^A-Za-z0-9_-]", "", value or "")[:60]
+
+
+def _target(request: HttpRequest) -> str:
+    candidate = request.POST.get("next", "")
+    if (
+        candidate.startswith("/")
+        and not candidate.startswith("//")
+        and url_has_allowed_host_and_scheme(
+            candidate, allowed_hosts={request.get_host()}, require_https=request.is_secure()
+        )
+    ):
+        return candidate
+    return _contact_url()
+
+
+def _redirect_result(request: HttpRequest, *, ok: bool) -> HttpResponseRedirect:
+    base = _target(request)
+    anchor = _clean_anchor(request.POST.get("anchor", ""))
+    sep = "&" if "?" in base else "?"
+    url = f"{base}{sep}ok=1" if ok else base
+    if anchor:
+        url = f"{url}#{anchor}"
+    return redirect(url)
+
+
 def _default_owner() -> Any:
     from django.contrib.auth import get_user_model
 
@@ -38,26 +71,31 @@ def _default_owner() -> Any:
 def lead_submit(request: HttpRequest) -> HttpResponse:
     ip_hash = client_ip_hash(request)
     if rate_limited(ip_hash):
-        messages.error(request, "Demasiadas solicitudes. Intenta de nuevo en un minuto.")
-        return redirect(_contact_url())
+        messages.error(request, "Rechazado: demasiadas solicitudes. Intenta de nuevo en un minuto.")
+        return _redirect_result(request, ok=False)
 
     # Honeypot: si viene lleno es un bot. Respuesta silenciosa de exito.
     if request.POST.get("website"):
-        return redirect(f"{_contact_url()}?ok=1")
+        return _redirect_result(request, ok=True)
 
     if not time_trap_ok(request.POST.get("form_ts", "")):
-        messages.error(request, "El formulario se envio demasiado rapido. Intenta de nuevo.")
-        return redirect(_contact_url())
+        messages.error(
+            request, "Rechazado: el formulario se envio demasiado rapido. Intenta de nuevo."
+        )
+        return _redirect_result(request, ok=False)
 
     if not turnstile_ok(request.POST.get("cf-turnstile-response", ""), request):
-        messages.error(request, "No pudimos validar que seas humano. Recarga e intenta de nuevo.")
-        return redirect(_contact_url())
+        messages.error(
+            request,
+            "Rechazado: no pudimos validar que seas humano. Recarga e intenta de nuevo.",
+        )
+        return _redirect_result(request, ok=False)
 
     form = LeadForm(request.POST)
     if not form.is_valid():
         first_error = next(iter(form.errors.values()))[0]
-        messages.error(request, f"Revisa el formulario: {first_error}")
-        return redirect(_contact_url())
+        messages.error(request, f"Rechazado: revisa el formulario: {first_error}")
+        return _redirect_result(request, ok=False)
 
     data = form.cleaned_data
     owner = _default_owner()
@@ -88,5 +126,5 @@ def lead_submit(request: HttpRequest) -> HttpResponse:
 
     # El lead ya esta en BD; la notificacion puede fallar y se reintenta despues.
     send_lead_notification(lead)
-    messages.success(request, "Gracias. Recibimos tu mensaje y te contactaremos pronto.")
-    return redirect(f"{_contact_url()}?ok=1")
+    messages.success(request, "Formulario enviado. Gracias, te contactaremos pronto.")
+    return _redirect_result(request, ok=True)
