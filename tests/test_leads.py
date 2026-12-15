@@ -40,7 +40,7 @@ def test_post_valido_crea_lead_y_envia_correo(
 ) -> None:
     response = client.post(reverse("lead_submit"), _payload())
     assert response.status_code == 302
-    assert "ok=1" in response["Location"]
+    assert "/es/contacto/?ok=1" in response["Location"]
 
     lead = Lead.objects.get()
     assert lead.email == "ana@example.com"
@@ -51,6 +51,24 @@ def test_post_valido_crea_lead_y_envia_correo(
     assert len(mailoutbox) == 1
     assert "ritenterprise.sas@gmail.com" in mailoutbox[0].to
     assert mailoutbox[0].reply_to == ["ana@example.com"]
+
+
+@pytest.mark.django_db
+def test_post_desde_inicio_redirige_a_la_misma_pagina(
+    client: Client, mailoutbox: list[EmailMessage]
+) -> None:
+    response = client.post(reverse("lead_submit"), _payload(next="/es/", anchor="contacto"))
+    assert response.status_code == 302
+    assert response["Location"] == "/es/?ok=1#contacto"
+    assert Lead.objects.count() == 1
+
+
+@pytest.mark.django_db
+def test_next_externo_no_se_respeta(client: Client) -> None:
+    response = client.post(reverse("lead_submit"), _payload(next="https://evil.example/phish"))
+    assert response.status_code == 302
+    assert "evil.example" not in response["Location"]
+    assert "/es/contacto/?ok=1" in response["Location"]
 
 
 @pytest.mark.django_db
@@ -126,3 +144,31 @@ def test_formulario_en_contacto_muestra_action(client: Client) -> None:
     assert 'action="/es/contacto/enviar/"' in html
     assert 'name="csrfmiddlewaretoken"' in html
     assert 'name="form_ts"' in html
+    assert 'name="next"' in html
+
+
+@pytest.mark.django_db
+def test_formulario_en_inicio_es_real(client: Client) -> None:
+    response = client.get("/es/")
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert 'action="/es/contacto/enviar/"' in html
+    assert 'action="/contacto"' not in html
+
+
+@pytest.mark.django_db
+def test_respuesta_exitosa_muestra_feedback(client: Client) -> None:
+    response = client.post(
+        reverse("lead_submit"), _payload(next="/es/", anchor="contacto"), follow=True
+    )
+    html = response.content.decode()
+    assert "Formulario enviado" in html
+    assert "&#10003;" in html or "\u2713" in html
+
+
+@pytest.mark.django_db
+def test_respuesta_rechazada_muestra_feedback(client: Client) -> None:
+    response = client.post(reverse("lead_submit"), _payload(consent="", next="/es/"), follow=True)
+    html = response.content.decode()
+    assert "Rechazado" in html
+    assert "&#10007;" in html or "\u2717" in html
