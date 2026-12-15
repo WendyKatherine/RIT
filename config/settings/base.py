@@ -142,9 +142,7 @@ GA4_MEASUREMENT_ID = env("GA4_MEASUREMENT_ID", default="")
 
 # --- Leads / formulario de contacto ---
 LEADS_NOTIFY_EMAIL = env("LEADS_NOTIFY_EMAIL", default="ritenterprise.sas@gmail.com")
-LEADS_DEFAULT_OWNER_EMAIL = env(
-    "LEADS_DEFAULT_OWNER_EMAIL", default="ritenterprise.sas@gmail.com"
-)
+LEADS_DEFAULT_OWNER_EMAIL = env("LEADS_DEFAULT_OWNER_EMAIL", default="ritenterprise.sas@gmail.com")
 TURNSTILE_SITE_KEY = env("TURNSTILE_SITE_KEY", default="")
 TURNSTILE_SECRET_KEY = env("TURNSTILE_SECRET_KEY", default="")
 
