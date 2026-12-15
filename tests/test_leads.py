@@ -6,7 +6,7 @@ import pytest
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.core.mail import EmailMessage
-from django.test import Client
+from django.test import Client, override_settings
 from django.urls import reverse
 
 from apps.leads.antispam import make_form_ts
@@ -49,11 +49,12 @@ def test_post_valido_crea_lead_y_envia_correo(
     assert lead.consent is True
 
     assert len(mailoutbox) == 1
-    assert "wendy.gordo@ritenterprise.com.co" in mailoutbox[0].to
+    assert "ritenterprise.sas@gmail.com" in mailoutbox[0].to
     assert mailoutbox[0].reply_to == ["ana@example.com"]
 
 
 @pytest.mark.django_db
+@override_settings(LEADS_DEFAULT_OWNER_EMAIL="julian.alvarez@ritenterprise.com.co")
 def test_post_valido_asigna_owner_por_defecto(client: Client) -> None:
     user_model = get_user_model()
     julian = user_model.objects.create_user(
